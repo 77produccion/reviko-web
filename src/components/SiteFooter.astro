@@ -30,6 +30,7 @@ const year = new Date().getFullYear();
 
     <div class="footer-grid">
       <div class="footer-org" data-reveal="fade">
+        <p class="org-parent">{t.productOf}</p>
         <p class="org-name">{t.org}</p>
         <p class="org-address">
           2 South Biscayne Boulevard, Suite 3200<br />
@@ -55,7 +56,7 @@ const year = new Date().getFullYear();
     <div class="footer-base" data-reveal="fade">
       <a class="back-home" href={localizedPath("/", locale)}>{t.backHome}</a>
       <a href="https://reviko.io">reviko.io</a>
-      <span>© {year} {t.org}</span>
+      <span>© {year} reviko by {t.org}</span>
     </div>
   </div>
 </footer>
@@ -105,6 +106,7 @@ const year = new Date().getFullYear();
   @media (min-width: 900px) {
     .footer-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr); align-items: start; }
   }
+  .org-parent { color: rgb(252 249 243 / 0.65); font-size: 0.9rem; margin-bottom: 0.4rem; }
   .org-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
   .org-address { color: rgb(252 249 243 / 0.8); line-height: 1.75; }
   .footer-column { min-width: 0; }
