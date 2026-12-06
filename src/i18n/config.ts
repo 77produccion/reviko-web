@@ -27,9 +27,11 @@ export const PLAY_STORE_URL: string =
 /** Alta de nuevos negocios / registro en la app. */
 export const APP_SIGNUP_URL = `${APP_URL}/registro`;
 
-/** WhatsApp comercial de reviko (formato internacional, solo dígitos).
- *  TODO(Jordan): confirmar que este es el número de ventas de reviko. */
-export const WHATSAPP_NUMBER = "573148490955";
+/** WhatsApp de reviko para consultas, ventas y soporte (formato internacional, solo dígitos). */
+export const WHATSAPP_NUMBER = "12084737521";
+
+/** Único correo habilitado de reviko. */
+export const CONTACT_EMAIL = "info@reviko.io";
 
 /** Enlace wa.me con mensaje prellenado. */
 export function whatsappLink(message: string): string {
