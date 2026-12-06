@@ -84,8 +84,8 @@ export const LEGAL_DOCS = {
       es: "Términos del servicio de Reviko, plataforma de fidelización operada por 77 Studio LLC.",
       en: "Terms of Service for Reviko, the loyalty platform operated by 77 Studio LLC.",
     },
-    effectiveDate: { es: "7 de septiembre de 2026", en: "September 7, 2026" },
-    version: "2.0",
+    effectiveDate: { es: "5 de diciembre de 2026", en: "December 5, 2026" },
+    version: "2.1",
     variant: "long",
     sectionIds: [
       "eligibility",
@@ -166,8 +166,8 @@ export const LEGAL_DOCS = {
       es: "Términos para negocios que usan Reviko, servicio operado por 77 Studio LLC.",
       en: "Terms for businesses using Reviko, a service operated by 77 Studio LLC.",
     },
-    effectiveDate: { es: "7 de septiembre de 2026", en: "September 7, 2026" },
-    version: "2.0",
+    effectiveDate: { es: "5 de diciembre de 2026", en: "December 5, 2026" },
+    version: "2.1",
     variant: "long",
     sectionIds: [
       "merchant-authority",
@@ -234,8 +234,8 @@ export const LEGAL_DOCS = {
       es: "Política de facturación, prueba gratuita, cancelación y reembolsos de Reviko.",
       en: "Reviko billing, free trial, cancellation and refund policy.",
     },
-    effectiveDate: { es: "7 de septiembre de 2026", en: "September 7, 2026" },
-    version: "2.0",
+    effectiveDate: { es: "5 de diciembre de 2026", en: "December 5, 2026" },
+    version: "2.1",
     variant: "compact",
     sectionIds: [
       "monthly-plans",
