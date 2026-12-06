@@ -38,6 +38,15 @@ export interface PricingPlan {
   badge?: string;
 }
 
+export interface PricingEnterprise {
+  kicker: string;
+  title: string;
+  text: string;
+  features: string[];
+  cta: string;
+  message: string;
+}
+
 const es = {
   meta: {
     title: "reviko — Haz que vuelvan | Fidelización para negocios en Colombia",
@@ -156,7 +165,8 @@ const es = {
           "Hasta 100 clientes",
           "1 programa de fidelización",
           "Pases de Apple Wallet y Google Wallet",
-          "Interacciones QR y NFC ilimitadas",
+          "Registro de visitas con QR ilimitado",
+          "50 emails automáticos al mes",
           "Métricas esenciales",
         ],
         cta: "Probar Starter",
@@ -169,11 +179,13 @@ const es = {
         blurb:
           "Para negocios con clientela fija que quieren traer de vuelta a quien se perdió.",
         features: [
-          "Hasta 500 clientes",
-          "Programas de fidelización ilimitados",
+          "Hasta 200 clientes",
+          "Hasta 5 programas de fidelización",
           "Notificaciones en la tarjeta del cliente",
           "Segmentación y campañas de regreso",
+          "100 emails automáticos al mes",
           "Métricas avanzadas",
+          "WhatsApp disponible como complemento",
         ],
         cta: "Probar Pro",
         featured: true,
@@ -185,12 +197,14 @@ const es = {
         kicker: "Para escalar",
         price: 35,
         blurb:
-          "Para negocios con varias sedes o que quieren automatizar el regreso de sus clientes por WhatsApp.",
+          "Para negocios con hasta 3 sedes o que quieren automatizar el regreso de sus clientes por WhatsApp.",
         features: [
-          "Clientes ilimitados",
-          "Automatizaciones por WhatsApp: cumpleaños, inactivos, VIP",
+          "Hasta 600 clientes",
+          "Programas de fidelización ilimitados",
+          "Automatizaciones por WhatsApp (500 mensajes al mes): cumpleaños, inactivos, VIP",
           "Solicitud automática de reseñas en Google",
-          "Varias sedes",
+          "Hasta 3 sedes",
+          "300 emails automáticos al mes",
           "Acceso por API",
           "Todas las métricas y campañas",
           "Soporte prioritario",
@@ -198,6 +212,14 @@ const es = {
         cta: "Probar Ultimate",
       },
     ] as PricingPlan[],
+    enterprise: {
+      kicker: "Enterprise",
+      title: "¿Tienes 4 o más sedes?",
+      text: "Armamos un plan a la medida de tu cadena: precio por sede, integración con tu ERP o POS y acompañamiento dedicado.",
+      features: ["Clientes ilimitados", "Integración con ERP / POS", "Tarjetas con diseño a medida", "Soporte dedicado"],
+      cta: "Hablar con ventas",
+      message: "Hola, quiero información sobre Reviko Enterprise para mi negocio con varias sedes.",
+    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",
@@ -468,7 +490,8 @@ const en: UIDict = {
           "Up to 100 customers",
           "1 loyalty program",
           "Apple Wallet and Google Wallet passes",
-          "Unlimited QR and NFC interactions",
+          "Unlimited QR visit check-ins",
+          "50 automated emails per month",
           "Essential metrics",
         ],
         cta: "Try Starter",
@@ -481,11 +504,13 @@ const en: UIDict = {
         blurb:
           "For businesses with regulars who want to win back the ones who drifted away.",
         features: [
-          "Up to 500 customers",
-          "Unlimited loyalty programs",
+          "Up to 200 customers",
+          "Up to 5 loyalty programs",
           "Notifications on the customer's card",
           "Segmentation and win-back campaigns",
+          "100 automated emails per month",
           "Advanced metrics",
+          "WhatsApp available as an add-on",
         ],
         cta: "Try Pro",
         featured: true,
@@ -497,12 +522,14 @@ const en: UIDict = {
         kicker: "To scale",
         price: 35,
         blurb:
-          "For multi-location businesses or anyone who wants WhatsApp to bring customers back automatically.",
+          "For businesses with up to 3 locations or anyone who wants WhatsApp to bring customers back automatically.",
         features: [
-          "Unlimited customers",
-          "WhatsApp automations: birthdays, inactive, VIP",
+          "Up to 600 customers",
+          "Unlimited loyalty programs",
+          "WhatsApp automations (500 messages a month): birthdays, inactive, VIP",
           "Automatic Google review requests",
-          "Multiple locations",
+          "Up to 3 locations",
+          "300 automated emails per month",
           "API access",
           "All metrics and campaigns",
           "Priority support",
@@ -510,6 +537,14 @@ const en: UIDict = {
         cta: "Try Ultimate",
       },
     ] as PricingPlan[],
+    enterprise: {
+      kicker: "Enterprise",
+      title: "Running 4 or more locations?",
+      text: "We build a plan around your chain: per-location pricing, integration with your ERP or POS and dedicated support.",
+      features: ["Unlimited customers", "ERP / POS integration", "Custom-designed cards", "Dedicated support"],
+      cta: "Talk to sales",
+      message: "Hi, I'd like information about Reviko Enterprise for my multi-location business.",
+    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",
