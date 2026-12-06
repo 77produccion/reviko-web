@@ -1,0 +1,307 @@
+---
+/* "¿Sabes quiénes son tus clientes fieles?"
+   Valor: los negocios pequeños no tienen datos de sus clientes; reviko arma la base sola. */
+import Eyebrow from "../components/Eyebrow.astro";
+import type { Locale } from "../i18n/config";
+import { growth } from "../i18n/growth";
+
+export interface Props {
+  locale?: Locale;
+}
+const { locale = "es" } = Astro.props;
+const t = growth[locale].customerBase;
+const es = locale === "es";
+
+const rows = es
+  ? [
+      { n: "Laura Gómez", i: "LG", wa: "+57 300 •• 12 34", bday: "14 mar", v: 12, last: "hace 3 días", tag: "Frecuente", kind: "vip" },
+      { n: "Andrés Pérez", i: "AP", wa: "+57 315 •• 88 01", bday: "2 ago", v: 4, last: "ayer", tag: "Nuevo", kind: "new" },
+      { n: "Camila Ríos", i: "CR", wa: "+57 318 •• 45 70", bday: "21 dic", v: 9, last: "hace 45 días", tag: "Hace rato no viene", kind: "lost" },
+      { n: "Julián Mejía", i: "JM", wa: "+57 301 •• 09 56", bday: "6 dic", v: 7, last: "hace 1 semana", tag: "Cumple hoy", kind: "bday" },
+    ]
+  : [
+      { n: "Laura Gómez", i: "LG", wa: "+57 300 •• 12 34", bday: "Mar 14", v: 12, last: "3 days ago", tag: "Regular", kind: "vip" },
+      { n: "Andrés Pérez", i: "AP", wa: "+57 315 •• 88 01", bday: "Aug 2", v: 4, last: "yesterday", tag: "New", kind: "new" },
+      { n: "Camila Ríos", i: "CR", wa: "+57 318 •• 45 70", bday: "Dec 21", v: 9, last: "45 days ago", tag: "Haven't seen her", kind: "lost" },
+      { n: "Julián Mejía", i: "JM", wa: "+57 301 •• 09 56", bday: "Dec 6", v: 7, last: "1 week ago", tag: "Birthday today", kind: "bday" },
+    ];
+---
+
+<section class="cbase" id="clientes" aria-labelledby="cbase-title">
+  <div class="container">
+    <div class="cbase-head">
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h2 id="cbase-title" class="display-sm" data-lines>
+        {t.title.map((line, i) => (
+          <span class="line"><span class={i === 1 ? "accent" : undefined}>{line}</span></span>
+        ))}
+      </h2>
+      <p class="cbase-sub" data-reveal>{t.sub}</p>
+    </div>
+
+    <div class="cbase-visual" aria-hidden="true">
+      <div class="before" data-reveal>
+        <span class="pill pill-muted">{t.before.label}</span>
+        <p class="before-title">{t.before.title}</p>
+        <div class="paper">
+          {t.before.lines.map((line, i) => (
+            <p class={`q q${i + 1}`}><span class="qmark">?</span>{line}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="arrow" data-reveal>
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="27" fill="var(--reviko-green)" />
+          <path d="M18 28h20m-7-7 7 7-7 7" stroke="var(--reviko-lime)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="after" data-reveal="scale">
+        <div class="after-head">
+          <span class="pill">{t.after.label}</span>
+          <p class="after-title">{t.after.title}</p>
+        </div>
+        <div class="crm">
+          <div class="crm-cols">
+            {t.after.cols.map((c) => <span>{c}</span>)}
+          </div>
+          <ul class="crm-rows" data-stagger>
+            {rows.map((r) => (
+              <li>
+                <span class="who">
+                  <span class="avatar">{r.i}</span>
+                  <span class="who-text">
+                    <b>{r.n}</b>
+                    <small>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 19.5 6.3 15A8 8 0 1 1 9 17.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+                      {r.wa}
+                      <span class="sep">·</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 21h16M5 21v-7h14v7M12 14V9m0-3.5c-1.2-1-1.2-2.4 0-3.5 1.2 1.1 1.2 2.5 0 3.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      {r.bday}
+                    </small>
+                  </span>
+                </span>
+                <span class="visits"><b>{r.v}</b></span>
+                <span class="last">
+                  <small>{r.last}</small>
+                  <span class={`tag tag-${r.kind}`}>{r.tag}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <ol class="cbase-points" data-stagger>
+      {t.points.map((p, i) => (
+        <li>
+          <span class="num">{i + 1}</span>
+          <div>
+            <strong>{p.title}</strong>
+            <span>{p.text}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cbase {
+    padding: var(--section-space) 0;
+    background: var(--reviko-cream-2);
+    border-top: 1px solid rgb(11 42 29 / 0.08);
+  }
+  .cbase-head { display: grid; gap: 1rem; max-width: 46rem; }
+  .cbase-head .display-sm { color: var(--reviko-ink); }
+  .cbase-head .accent { color: var(--reviko-green); }
+  .cbase-sub { color: var(--reviko-sage); font-size: 1.06rem; line-height: 1.55; }
+
+  .cbase-visual {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--reviko-green);
+    color: var(--reviko-lime);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pill-muted { background: rgb(11 42 29 / 0.08); color: var(--reviko-sage); }
+
+  /* Antes */
+  .before {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed rgb(11 42 29 / 0.22);
+    background: rgb(255 255 255 / 0.4);
+  }
+  .before-title { font-size: 1.2rem; font-weight: 800; color: var(--reviko-sage); letter-spacing: -0.02em; }
+  .paper {
+    position: relative;
+    padding: 1.1rem 1.1rem 1.2rem;
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(transparent 0 30px, rgb(11 42 29 / 0.09) 30px 31px),
+      #fffef9;
+    box-shadow: 0 14px 30px -20px rgb(11 42 29 / 0.4);
+    transform: rotate(-1.4deg);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .q {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 31px;
+    font-size: 0.93rem;
+    color: var(--reviko-ink);
+    opacity: 0.72;
+    font-style: italic;
+  }
+  .q2, .q4 { opacity: 0.5; }
+  .qmark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgb(11 42 29 / 0.08);
+    color: var(--reviko-sage);
+    font-style: normal;
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+
+  .arrow { display: grid; place-items: center; }
+  .arrow svg { transform: rotate(90deg); }
+
+  /* Después */
+  .after {
+    display: grid;
+    gap: 1rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    background: var(--reviko-card);
+    border: 1px solid rgb(11 42 29 / 0.1);
+    box-shadow: 0 30px 60px -36px rgb(11 42 29 / 0.45);
+  }
+  .after-head { display: grid; gap: 0.6rem; }
+  .after-title { font-size: 1.2rem; font-weight: 800; color: var(--reviko-green); letter-spacing: -0.02em; }
+
+  .crm { display: grid; gap: 0.3rem; }
+  .crm-cols,
+  .crm-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.2rem minmax(0, 0.72fr);
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .crm-cols {
+    padding: 0 0.6rem 0.4rem;
+    border-bottom: 1px solid rgb(11 42 29 / 0.1);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--reviko-sage);
+  }
+  .crm-cols span:nth-child(2) { text-align: center; }
+  .crm-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+  .crm-rows li {
+    padding: 0.7rem 0.6rem;
+    border-radius: 14px;
+    transition: background 0.25s var(--ease-out);
+  }
+  .crm-rows li:hover { background: var(--reviko-cream-2); }
+  .who { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--reviko-green);
+    color: var(--reviko-lime);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .who-text { display: grid; min-width: 0; line-height: 1.25; }
+  .who-text b { font-size: 0.9rem; color: var(--reviko-ink); }
+  .who-text small {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    color: var(--reviko-sage);
+  }
+  .sep { opacity: 0.5; }
+  .visits { text-align: center; }
+  .visits b { font-size: 1.15rem; color: var(--reviko-green); letter-spacing: -0.03em; }
+  .last { display: grid; justify-items: start; gap: 0.25rem; }
+  .last small { font-size: 0.72rem; color: var(--reviko-sage); }
+  .tag {
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .tag-vip { background: var(--reviko-lime); color: var(--reviko-green); }
+  .tag-new { background: rgb(11 42 29 / 0.08); color: var(--reviko-green); }
+  .tag-lost { background: #fbe9dc; color: #9a4a17; }
+  .tag-bday { background: var(--reviko-green); color: var(--reviko-lime); }
+
+  /* Puntos */
+  .cbase-points {
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .cbase-points li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--reviko-lime);
+    color: var(--reviko-green);
+    font-weight: 800;
+  }
+  .cbase-points div { display: grid; gap: 0.2rem; }
+  .cbase-points strong { color: var(--reviko-green); font-size: 1.02rem; }
+  .cbase-points div span { color: var(--reviko-sage); font-size: 0.95rem; line-height: 1.5; }
+
+  @media (min-width: 980px) {
+    .cbase-visual { grid-template-columns: 0.8fr auto 1.35fr; gap: 1.5rem; }
+    .arrow svg { transform: none; }
+    .cbase-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  }
+  @media (max-width: 520px) {
+    .crm-cols,
+    .crm-rows li { grid-template-columns: minmax(0, 1fr) 2.4rem; }
+    .crm-cols span:nth-child(3),
+    .last small { display: none; }
+    .last { grid-column: 1 / -1; padding-left: calc(36px + 0.65rem); margin-top: -0.2rem; }
+  }
+</style>
