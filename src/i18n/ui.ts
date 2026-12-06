@@ -36,6 +36,15 @@ export interface PricingPlan {
   badge?: string;
 }
 
+export interface PricingEnterprise {
+  kicker: string;
+  title: string;
+  text: string;
+  features: string[];
+  cta: string;
+  href: string;
+}
+
 const es = {
   meta: {
     title: "reviko — Haz que vuelvan",
@@ -134,7 +143,8 @@ const es = {
     eyebrow: "Planes",
     title: ["Un plan por cada", "etapa de tu negocio."],
     sub: "Empieza con lo esencial y escala cuando tus clientes crezcan. Sin costos ocultos.",
-    currencyNote: "Precios en USD. Facturación mensual.",
+    currencyNote: "Precios en USD. Facturación mensual. 14 días de prueba gratis.",
+    per: "/mes",
     plans: [
       {
         name: "Start",
@@ -146,7 +156,8 @@ const es = {
           "Hasta 100 clientes",
           "1 programa de fidelización",
           "Pases de Apple Wallet y Google Wallet",
-          "Interacciones QR y NFC ilimitadas",
+          "Registro de visitas con QR ilimitado",
+          "50 emails automáticos al mes",
           "Métricas esenciales",
         ],
         cta: "Elegir Start",
@@ -158,34 +169,50 @@ const es = {
         blurb:
           "Para negocios con clientela que quieren segmentar, activar y crecer.",
         features: [
-          "Hasta 500 clientes",
-          "Programas de fidelización ilimitados",
-          "Flujos de reseñas de Google",
+          "Hasta 200 clientes",
+          "Hasta 5 programas de fidelización",
+          "Notificaciones push",
           "Segmentación y campañas",
+          "100 emails automáticos al mes",
           "Métricas avanzadas",
+          "WhatsApp disponible como complemento",
         ],
         cta: "Elegir Pro",
         featured: true,
         badge: "Más elegido",
       },
       {
-        name: "Business",
+        name: "Ultimate",
         kicker: "Plan negocio",
         price: 35,
         blurb:
-          "Para cadenas y equipos con varias sedes, Roles, integraciones y acompañamiento cercano.",
+          "Para negocios que crecen, con hasta 3 sedes, WhatsApp y reseñas de Google en piloto automático.",
         features: [
-          "Clientes ilimitados",
-          "WhatsApp Business: automatizaciones y avisos",
-          "Multi-sede y equipo",
-          "Roles y permisos",
+          "Hasta 600 clientes",
+          "Programas de fidelización ilimitados",
+          "Hasta 3 sedes y equipo",
+          "WhatsApp Business: 500 mensajes automáticos al mes",
+          "Flujos de reseñas de Google",
+          "300 emails automáticos al mes",
           "API y webhooks",
-          "Todas las métricas, analíticas y campañas",
           "Soporte prioritario",
         ],
-        cta: "Elegir Business",
+        cta: "Elegir Ultimate",
       },
     ] as PricingPlan[],
+    enterprise: {
+      kicker: "Enterprise",
+      title: "¿Tienes 4 o más sedes?",
+      text: "Armamos un plan a la medida de tu cadena: precio por sede, integración con tu ERP o POS y acompañamiento dedicado.",
+      features: [
+        "Clientes ilimitados",
+        "Integración con ERP / POS",
+        "Tarjetas con diseño a medida",
+        "Soporte dedicado",
+      ],
+      cta: "Hablar con ventas",
+      href: "mailto:support@reviko.io?subject=Reviko%20Enterprise",
+    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",
@@ -433,7 +460,8 @@ const en: UIDict = {
     eyebrow: "Plans",
     title: ["A plan for every", "stage of your business."],
     sub: "Start with the essentials and scale as your customers grow. No hidden fees.",
-    currencyNote: "Prices in USD. Monthly billing.",
+    currencyNote: "Prices in USD. Monthly billing. 14-day free trial.",
+    per: "/mo",
     plans: [
       {
         name: "Start",
@@ -445,7 +473,8 @@ const en: UIDict = {
           "Up to 100 customers",
           "1 loyalty program",
           "Apple Wallet and Google Wallet passes",
-          "Unlimited QR and NFC interactions",
+          "Unlimited QR visit check-ins",
+          "50 automated emails per month",
           "Essential metrics",
         ],
         cta: "Choose Start",
@@ -457,34 +486,50 @@ const en: UIDict = {
         blurb:
           "For businesses with customers who want to segment, engage and grow.",
         features: [
-          "Up to 500 customers",
-          "Unlimited loyalty programs",
-          "Google review workflows",
+          "Up to 200 customers",
+          "Up to 5 loyalty programs",
+          "Push notifications",
           "Segmentation and campaigns",
+          "100 automated emails per month",
           "Advanced metrics",
+          "WhatsApp available as an add-on",
         ],
         cta: "Choose Pro",
         featured: true,
         badge: "Most popular",
       },
       {
-        name: "Business",
+        name: "Ultimate",
         kicker: "Business plan",
         price: 35,
         blurb:
-          "For chains and teams with multiple locations, roles, integrations and hands-on support.",
+          "For growing businesses with up to 3 locations, WhatsApp and Google reviews on autopilot.",
         features: [
-          "Unlimited customers",
-          "WhatsApp Business: automations and notifications",
-          "Multi-location and team",
-          "Roles and permissions",
+          "Up to 600 customers",
+          "Unlimited loyalty programs",
+          "Up to 3 locations and team",
+          "WhatsApp Business: 500 automated messages per month",
+          "Google review workflows",
+          "300 automated emails per month",
           "API and webhooks",
-          "All metrics, analytics and campaigns",
           "Priority support",
         ],
-        cta: "Choose Business",
+        cta: "Choose Ultimate",
       },
     ] as PricingPlan[],
+    enterprise: {
+      kicker: "Enterprise",
+      title: "Running 4 or more locations?",
+      text: "We build a plan around your chain: per-location pricing, integration with your ERP or POS and dedicated support.",
+      features: [
+        "Unlimited customers",
+        "ERP / POS integration",
+        "Custom-designed cards",
+        "Dedicated support",
+      ],
+      cta: "Talk to sales",
+      href: "mailto:support@reviko.io?subject=Reviko%20Enterprise",
+    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",
