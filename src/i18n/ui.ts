@@ -211,7 +211,7 @@ const es = {
         "Soporte dedicado",
       ],
       cta: "Hablar con ventas",
-      href: "mailto:support@reviko.io?subject=Reviko%20Enterprise",
+      href: "https://wa.me/12084737521?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Reviko%20Enterprise",
     } as PricingEnterprise,
   },
   notFound: {
@@ -528,7 +528,7 @@ const en: UIDict = {
         "Dedicated support",
       ],
       cta: "Talk to sales",
-      href: "mailto:support@reviko.io?subject=Reviko%20Enterprise",
+      href: "https://wa.me/12084737521?text=Hi%2C%20I%27d%20like%20info%20about%20Reviko%20Enterprise",
     } as PricingEnterprise,
   },
   notFound: {
