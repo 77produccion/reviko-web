@@ -46,14 +46,14 @@ const cards = [
 
 <section class="pricing on-dark" id="pricing" aria-labelledby="pricing-title">
   <div class="container">
-    <div class="pricing-head" data-pricing-reveal>
+    <div class="pricing-head" data-reveal>
       <h2 id="pricing-title" class="display-sm">{t.title}</h2>
       <p class="sub">{t.trialIntro}</p>
     </div>
 
     <div class="pricing-cards">
       {cards.map((plan) => (
-        <article class:list={["plan", plan.featured && "featured"]} data-plan={plan.id} data-pricing-reveal>
+        <article class:list={["plan", plan.featured && "featured"]} data-plan={plan.id} data-reveal>
           <div class="plan-top">
             <h3 class="plan-name">{plan.name}</h3>
             {plan.featured && <span class="plan-badge">{t.recommended}</span>}
@@ -96,7 +96,7 @@ const cards = [
       ))}
     </div>
 
-    <details class="comparison" data-pricing-reveal>
+    <details class="comparison" data-reveal>
       <summary id="pricing-comparison">{t.comparison.title}</summary>
       <div class="comparison-scroll" role="region" aria-labelledby="pricing-comparison" tabindex="0">
         <PlanComparison locale={locale} />
