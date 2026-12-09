@@ -12,6 +12,7 @@ import {
 import { initHowItWorksAnimation } from "./animations/howItWorks";
 import { initProblemAnimation } from "./animations/problem";
 import { initNotFoundAnimations } from "./animations/notFound";
+import { initPricingAnimations } from "./animations/pricing";
 import { initProductAnimations } from "./animations/product";
 import { initScrollReveals } from "./animations/reveals";
 import { initRewardAnimations } from "./animations/rewards";
@@ -140,6 +141,9 @@ export function initAnimations(): void {
     );
     return () => context.revert();
   });
+
+  motionMedia = gsap.matchMedia();
+  motionMedia.add("(prefers-reduced-motion: no-preference)", initPricingAnimations);
 
   refreshScrollTriggers();
 

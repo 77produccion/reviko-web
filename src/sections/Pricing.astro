@@ -11,33 +11,56 @@ export interface Props {
 const { locale = "es" } = Astro.props;
 const t = pricing[locale];
 
-const cards = monthlyPlans.map((plan) => ({
-  ...plan,
-  features: [
-    t.customers(plan.customers),
-    t.programs(plan.programs),
-    `${t.locations(plan.locations)} · ${t.team(plan.team)}`,
-    ...(plan.onlineStore ? [t.onlineStore] : []),
-  ],
-}));
+const cards = [
+  ...monthlyPlans.map((plan) => ({
+    id: plan.id,
+    name: plan.name,
+    featured: plan.featured,
+    price: plan.price,
+    period: t.perMonth,
+    features: [
+      t.customers(plan.customers),
+      t.programs(plan.programs),
+      `${t.locations(plan.locations)} · ${t.team(plan.team)}`,
+      t.emails(plan.emails),
+      ...t.planFeatures[plan.id],
+      ...(plan.onlineStore ? [t.onlineStore] : []),
+      ...(plan.mcp ? ["MCP"] : []),
+      t.planSupport[plan.support],
+    ],
+    href: `${APP_SIGNUP_URL}?plan=${plan.id}`,
+    cta: t.trialCta(plan.name),
+  })),
+  {
+    id: "enterprise",
+    name: "Enterprise",
+    featured: false,
+    price: t.enterprise.priceLabel,
+    period: null,
+    features: t.enterprise.features,
+    href: whatsappLink(t.enterprise.message),
+    cta: t.enterprise.cta,
+  },
+];
 ---
 
 <section class="pricing on-dark" id="pricing" aria-labelledby="pricing-title">
   <div class="container">
-    <div class="pricing-head">
+    <div class="pricing-head" data-pricing-reveal>
       <h2 id="pricing-title" class="display-sm">{t.title}</h2>
       <p class="sub">{t.trialIntro}</p>
     </div>
 
     <div class="pricing-cards">
       {cards.map((plan) => (
-        <article class:list={["plan", plan.featured && "featured"]} data-plan={plan.id}>
+        <article class:list={["plan", plan.featured && "featured"]} data-plan={plan.id} data-pricing-reveal>
           <div class="plan-top">
             <h3 class="plan-name">{plan.name}</h3>
             {plan.featured && <span class="plan-badge">{t.recommended}</span>}
           </div>
-          <p class="plan-price">
-            {plan.price} <span class="per">{t.perMonth}</span>
+          <p class:list={["plan-price", !plan.period && "plan-quote"]}>
+            {plan.price}
+            {plan.period && <span class="per">{plan.period}</span>}
           </p>
           <ul class="plan-features">
             {plan.features.map((feature) => (
@@ -64,30 +87,16 @@ const cards = monthlyPlans.map((plan) => ({
           </ul>
           <div class="plan-cta">
             <ArrowButton
-              href={`${APP_SIGNUP_URL}?plan=${plan.id}`}
+              href={plan.href}
               variant={plan.featured ? "lime" : "primary"}
-              label={t.trialCta(plan.name)}
+              label={plan.cta}
             />
           </div>
         </article>
       ))}
     </div>
 
-    <div class="enterprise">
-      <div class="ent-copy">
-        <h3 class="ent-title">Enterprise</h3>
-        <p class="ent-text">{t.enterprise.text}</p>
-      </div>
-      <div class="ent-cta">
-        <ArrowButton
-          href={whatsappLink(t.enterprise.message)}
-          variant="lime"
-          label={t.enterprise.cta}
-        />
-      </div>
-    </div>
-
-    <details class="comparison">
+    <details class="comparison" data-pricing-reveal>
       <summary id="pricing-comparison">{t.comparison.title}</summary>
       <div class="comparison-scroll" role="region" aria-labelledby="pricing-comparison" tabindex="0">
         <PlanComparison locale={locale} />
@@ -163,19 +172,21 @@ const cards = monthlyPlans.map((plan) => ({
     color: var(--reviko-ink);
     border: 1px solid rgb(11 42 29 / 0.12);
     border-radius: var(--radius-lg);
-    padding: clamp(1rem, 2vw, 1.5rem);
+    padding: clamp(1rem, 1.6vw, 1.5rem);
     box-shadow: var(--shadow-card);
     transition:
-      transform 0.3s var(--ease-out),
+      translate 0.3s var(--ease-out),
       box-shadow 0.3s var(--ease-out),
       border-color 0.3s var(--ease-out);
   }
-  .plan:hover {
-    transform: translateY(-6px);
-    border-color: rgb(199 249 121 / 0.9);
-    box-shadow:
-      0 1px 0 rgb(11 42 29 / 0.06),
-      0 26px 54px -28px rgb(0 0 0 / 0.55);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .plan:hover {
+      translate: 0 -4px;
+      border-color: rgb(199 249 121 / 0.9);
+      box-shadow:
+        0 1px 0 rgb(11 42 29 / 0.06),
+        0 26px 54px -28px rgb(0 0 0 / 0.55);
+    }
   }
   .plan.featured {
     border-color: var(--reviko-lime);
@@ -207,11 +218,16 @@ const cards = monthlyPlans.map((plan) => ({
     display: flex;
     align-items: baseline;
     gap: 0.45rem;
+    min-block-size: clamp(2.35rem, 4vw, 2.9rem);
     font-size: clamp(2.35rem, 4vw, 2.9rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     color: var(--reviko-green);
     line-height: 1;
+  }
+  .plan-quote {
+    align-items: center;
+    font-size: clamp(1.55rem, 2.4vw, 1.95rem);
   }
   .plan-price .per {
     font-size: 0.9rem;
@@ -241,42 +257,12 @@ const cards = monthlyPlans.map((plan) => ({
     overflow: visible;
   }
   .plan-cta { margin-top: auto; padding-top: 0.35rem; }
-  .plan-cta :global(.btn),
-  .ent-cta :global(.btn) {
+  .plan-cta :global(.btn) {
+    width: 100%;
     min-height: 44px;
     padding: 0.65rem 1rem;
     font-size: 0.9rem;
     justify-content: center;
-  }
-  .plan-cta :global(.btn) { width: 100%; }
-  .plan-cta :global(.btn-primary) {
-    background: var(--reviko-green);
-    color: var(--reviko-cream);
-  }
-  .plan-cta :global(.btn-primary:hover) {
-    background: var(--reviko-green-2);
-  }
-
-  .enterprise {
-    margin-top: 0.85rem;
-    display: grid;
-    gap: 0.85rem;
-    align-items: center;
-    padding: 1rem clamp(1rem, 2vw, 1.5rem);
-    border-radius: var(--radius-lg);
-    border: 1px solid rgb(199 249 121 / 0.35);
-    background: rgb(252 249 243 / 0.06);
-    color: var(--reviko-cream);
-  }
-  .ent-title {
-    font-size: 1.25rem;
-    color: var(--reviko-cream);
-  }
-  .ent-text {
-    margin-top: 0.2rem;
-    color: rgb(252 249 243 / 0.75);
-    font-size: 0.95rem;
-    line-height: 1.5;
   }
 
   .comparison {
@@ -325,8 +311,18 @@ const cards = monthlyPlans.map((plan) => ({
   .comparison-scroll :global(th:first-child) { width: 21%; }
   .comparison-scroll :global(th:last-child) { width: 25%; }
 
-  @media (min-width: 768px) {
-    .pricing-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .enterprise { grid-template-columns: minmax(0, 1fr) auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .comparison[open] .comparison-scroll {
+      animation: comparison-in 0.22s var(--ease-out);
+    }
+    @keyframes comparison-in {
+      from { opacity: 0.5; translate: 0 5px; }
+    }
+  }
+  @media (min-width: 600px) {
+    .pricing-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .pricing-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>
