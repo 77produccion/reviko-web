@@ -12,7 +12,6 @@ import {
 import { initHowItWorksAnimation } from "./animations/howItWorks";
 import { initProblemAnimation } from "./animations/problem";
 import { initNotFoundAnimations } from "./animations/notFound";
-import { initPricingAnimations } from "./animations/pricing";
 import { initProductAnimations } from "./animations/product";
 import { initScrollReveals } from "./animations/reveals";
 import { initRewardAnimations } from "./animations/rewards";
@@ -22,7 +21,6 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 let active = false;
 let pageContext: gsap.Context | undefined;
 let responsiveMedia: gsap.MatchMedia | undefined;
-let motionMedia: gsap.MatchMedia | undefined;
 let listeners: AbortController | undefined;
 let removeHeaderListener: (() => void) | undefined;
 
@@ -142,9 +140,6 @@ export function initAnimations(): void {
     return () => context.revert();
   });
 
-  motionMedia = gsap.matchMedia();
-  motionMedia.add("(prefers-reduced-motion: no-preference)", initPricingAnimations);
-
   refreshScrollTriggers();
 
   function smoothScrollTo(targetY: number, duration = 800): void {
@@ -232,8 +227,6 @@ export function destroyAnimations(): void {
   responsiveMedia = undefined;
   pageContext?.revert();
   pageContext = undefined;
-  motionMedia?.revert();
-  motionMedia = undefined;
   listeners?.abort();
   listeners = undefined;
   removeHeaderListener?.();
