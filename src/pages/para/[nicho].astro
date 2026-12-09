@@ -23,8 +23,8 @@ const locale = "es" as const;
 const basePath = `/para/${niche.slug}`;
 const nav = [
   { label: "Cómo funciona", href: "#how-it-works" },
+  { label: "Precios", href: "#pricing" },
   { label: "Calculadora", href: "#calculadora" },
-  { label: "Planes", href: "#pricing" },
   { label: "Preguntas", href: "#faq" },
 ];
 ---
@@ -41,10 +41,10 @@ const nav = [
   <main id="contenido">
     <NicheHero niche={niche} />
     <HowItWorks locale={locale} />
+    <Pricing locale={locale} />
     <Calculator locale={locale} defaults={niche.calc} />
     <OwnerApp locale={locale} />
     <Compare locale={locale} />
-    <Pricing locale={locale} />
     <Faq locale={locale} />
     <FinalCta locale={locale} />
   </main>

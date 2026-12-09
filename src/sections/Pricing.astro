@@ -1,56 +1,49 @@
 ---
-import Eyebrow from "../components/Eyebrow.astro";
 import ArrowButton from "../components/ArrowButton.astro";
+import PlanComparison from "../components/PlanComparison.astro";
 import type { Locale } from "../i18n/config";
 import { APP_SIGNUP_URL, whatsappLink } from "../i18n/config";
-import { ui } from "../i18n/ui";
+import { monthlyPlans, pricing } from "../i18n/pricing";
 
 export interface Props {
   locale?: Locale;
 }
 const { locale = "es" } = Astro.props;
-const t = ui[locale].pricing;
-/* Costo diario promedio del año (12 meses / 365 días), redondeado hacia arriba */
-const perDay = (price: number) =>
-  new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(Math.ceil(((price * 12) / 365) * 100) / 100);
+const t = pricing[locale];
+
+const cards = monthlyPlans.map((plan) => ({
+  ...plan,
+  features: [
+    t.customers(plan.customers),
+    t.programs(plan.programs),
+    `${t.locations(plan.locations)} · ${t.team(plan.team)}`,
+    ...(plan.onlineStore ? [t.onlineStore] : []),
+  ],
+}));
 ---
 
 <section class="pricing on-dark" id="pricing" aria-labelledby="pricing-title">
   <div class="container">
     <div class="pricing-head">
-      <Eyebrow dark center>{t.eyebrow}</Eyebrow>
-      <h2 id="pricing-title" class="display-sm" data-lines>
-        {t.title.map((line) => (
-          <span class="line"><span>{line}</span></span>
-        ))}
-      </h2>
-      <p class="sub" data-reveal>{t.sub}</p>
+      <h2 id="pricing-title" class="display-sm">{t.title}</h2>
+      <p class="sub">{t.trialIntro}</p>
     </div>
 
-    <div class="pricing-cards" data-pricing-cards>
-      {t.plans.map((plan) => (
+    <div class="pricing-cards">
+      {cards.map((plan) => (
         <article class:list={["plan", plan.featured && "featured"]} data-plan={plan.id}>
           <div class="plan-top">
-            <p class="plan-kicker">{plan.kicker}</p>
-            {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+            <h3 class="plan-name">{plan.name}</h3>
+            {plan.featured && <span class="plan-badge">{t.recommended}</span>}
           </div>
-          <h3 class="plan-name">{plan.name}</h3>
           <p class="plan-price">
-            <span class="currency">$</span>{plan.price}
-            <span class="per">USD{t.per}</span>
+            {plan.price} <span class="per">{t.perMonth}</span>
           </p>
-          <p class="plan-day">{t.perDay(perDay(plan.price))}</p>
-          <p class="plan-trial">{t.trialBadge}</p>
-          <p class="plan-blurb">{plan.blurb}</p>
           <ul class="plan-features">
             {plan.features.map((feature) => (
               <li>
                 <svg
                   class="check"
-                  data-check
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
@@ -63,7 +56,6 @@ const perDay = (price: number) =>
                     stroke-width="2.4"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    pathLength="1"
                   />
                 </svg>
                 <span>{feature}</span>
@@ -74,22 +66,18 @@ const perDay = (price: number) =>
             <ArrowButton
               href={`${APP_SIGNUP_URL}?plan=${plan.id}`}
               variant={plan.featured ? "lime" : "primary"}
-              label={plan.cta}
+              label={t.trialCta(plan.name)}
             />
           </div>
         </article>
       ))}
     </div>
 
-    <aside class="enterprise" data-reveal aria-labelledby="enterprise-title">
+    <div class="enterprise">
       <div class="ent-copy">
-        <p class="plan-kicker ent-kicker">{t.enterprise.kicker}</p>
-        <h3 id="enterprise-title" class="ent-title">{t.enterprise.title}</h3>
+        <h3 class="ent-title">Enterprise</h3>
         <p class="ent-text">{t.enterprise.text}</p>
       </div>
-      <ul class="ent-features">
-        {t.enterprise.features.map((feature) => <li>{feature}</li>)}
-      </ul>
       <div class="ent-cta">
         <ArrowButton
           href={whatsappLink(t.enterprise.message)}
@@ -97,22 +85,21 @@ const perDay = (price: number) =>
           label={t.enterprise.cta}
         />
       </div>
-    </aside>
+    </div>
 
-    <p class="note" data-reveal>{t.currencyNote}</p>
+    <details class="comparison">
+      <summary id="pricing-comparison">{t.comparison.title}</summary>
+      <div class="comparison-scroll" role="region" aria-labelledby="pricing-comparison" tabindex="0">
+        <PlanComparison locale={locale} />
+      </div>
+    </details>
   </div>
 </section>
 
 <style>
-  .plan-day {
-    margin-top: -0.35rem;
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: var(--reviko-green);
-  }
   .pricing {
     position: relative;
-    padding: var(--section-space) 0;
+    padding: clamp(3.25rem, 6vw, 5.5rem) 0;
     background: var(--reviko-green-deep);
     color: var(--reviko-cream);
     overflow: clip;
@@ -151,33 +138,32 @@ const perDay = (price: number) =>
 
   .pricing-head {
     display: grid;
-    gap: 1.1rem;
+    gap: 0.55rem;
     justify-items: center;
     text-align: center;
   }
   .pricing .display-sm { color: var(--reviko-cream); max-width: 20ch; }
   .sub {
     color: rgb(252 249 243 / 0.75);
-    max-width: 42rem;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .pricing-cards {
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    margin-top: clamp(1.4rem, 3vw, 2rem);
     display: grid;
-    gap: 1.1rem;
+    gap: 0.85rem;
     align-items: stretch;
   }
 
   .plan {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.7rem;
     background: var(--reviko-card);
     color: var(--reviko-ink);
     border: 1px solid rgb(11 42 29 / 0.12);
     border-radius: var(--radius-lg);
-    padding: 1.7rem 1.6rem 1.6rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
     box-shadow: var(--shadow-card);
     transition:
       transform 0.3s var(--ease-out),
@@ -201,21 +187,11 @@ const perDay = (price: number) =>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    min-height: 26px;
-  }
-  .plan-kicker {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--reviko-sage);
+    gap: 0.5rem;
   }
   .plan-badge {
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     background: var(--reviko-lime);
     color: var(--reviko-green);
     padding: 0.28rem 0.6rem;
@@ -223,57 +199,37 @@ const perDay = (price: number) =>
     white-space: nowrap;
   }
   .plan-name {
-    font-size: 1.7rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
     color: var(--reviko-green);
   }
   .plan-price {
     display: flex;
     align-items: baseline;
-    gap: 0.15rem;
-    font-size: clamp(2.6rem, 5vw, 3.2rem);
+    gap: 0.45rem;
+    font-size: clamp(2.35rem, 4vw, 2.9rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     color: var(--reviko-green);
     line-height: 1;
   }
-  .plan-price .currency { font-size: 0.55em; font-weight: 700; }
   .plan-price .per {
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0;
     color: var(--reviko-sage);
-    margin-left: 0.35rem;
-  }
-  .plan-trial {
-    justify-self: start;
-    align-self: flex-start;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--reviko-green);
-    background: rgb(199 249 121 / 0.45);
-    border-radius: var(--radius-pill);
-    padding: 0.3rem 0.65rem;
-  }
-  .plan-blurb {
-    color: var(--reviko-sage);
-    font-size: 0.95rem;
-    line-height: 1.5;
   }
   .plan-features {
     list-style: none;
-    margin: 0.4rem 0 0;
-    padding: 1.1rem 0 0;
+    padding: 0.75rem 0 0;
     border-top: 1px solid rgb(11 42 29 / 0.12);
     display: grid;
-    gap: 0.7rem;
-    flex: 1;
+    gap: 0.35rem;
   }
   .plan-features li {
     display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    gap: 0.6rem;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 0.4rem;
     align-items: start;
     font-size: 0.93rem;
     line-height: 1.45;
@@ -284,8 +240,15 @@ const perDay = (price: number) =>
     margin-top: 0.1rem;
     overflow: visible;
   }
-  .plan-cta { margin-top: 1.3rem; }
-  .plan-cta :global(.btn) { width: 100%; justify-content: center; }
+  .plan-cta { margin-top: auto; padding-top: 0.35rem; }
+  .plan-cta :global(.btn),
+  .ent-cta :global(.btn) {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+    justify-content: center;
+  }
+  .plan-cta :global(.btn) { width: 100%; }
   .plan-cta :global(.btn-primary) {
     background: var(--reviko-green);
     color: var(--reviko-cream);
@@ -295,67 +258,75 @@ const perDay = (price: number) =>
   }
 
   .enterprise {
-    margin-top: 1.1rem;
+    margin-top: 0.85rem;
     display: grid;
-    gap: 1.2rem;
+    gap: 0.85rem;
     align-items: center;
-    padding: 1.6rem;
+    padding: 1rem clamp(1rem, 2vw, 1.5rem);
     border-radius: var(--radius-lg);
     border: 1px solid rgb(199 249 121 / 0.35);
     background: rgb(252 249 243 / 0.06);
     color: var(--reviko-cream);
   }
-  .ent-kicker { color: var(--reviko-lime); }
   .ent-title {
-    font-size: 1.45rem;
+    font-size: 1.25rem;
     color: var(--reviko-cream);
-    margin-top: 0.35rem;
   }
   .ent-text {
-    margin-top: 0.45rem;
+    margin-top: 0.2rem;
     color: rgb(252 249 243 / 0.75);
     font-size: 0.95rem;
     line-height: 1.5;
-    max-width: 38rem;
   }
-  .ent-features {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+
+  .comparison {
+    margin-top: 0.75rem;
+    border-top: 1px solid rgb(252 249 243 / 0.22);
   }
-  .ent-features li {
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radius-pill);
+  .comparison summary {
+    width: fit-content;
+    min-height: 44px;
+    padding: 0.65rem 0;
+    margin-inline: auto;
+    color: var(--reviko-lime);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .comparison-scroll {
+    overflow-x: auto;
     border: 1px solid rgb(252 249 243 / 0.22);
-    color: rgb(252 249 243 / 0.9);
+    border-radius: var(--radius-md);
   }
-  .ent-cta :global(.btn) { justify-content: center; }
-  @media (min-width: 900px) {
-    .enterprise {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
-      padding: 1.8rem 2rem;
-    }
+  .comparison-scroll:focus-visible,
+  .comparison summary:focus-visible {
+    outline: 2px solid var(--reviko-lime);
+    outline-offset: 2px;
   }
+  .comparison-scroll :global(table) {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    background: var(--reviko-green-deep);
+    font-size: 0.87rem;
+    line-height: 1.45;
+  }
+  .comparison-scroll :global(th),
+  .comparison-scroll :global(td) {
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(252 249 243 / 0.15);
+  }
+  .comparison-scroll :global(thead th) {
+    background: var(--reviko-green);
+    color: var(--reviko-lime);
+  }
+  .comparison-scroll :global(th:first-child) { width: 21%; }
+  .comparison-scroll :global(th:last-child) { width: 25%; }
 
-  .note {
-    margin-top: 1.6rem;
-    text-align: center;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: rgb(252 249 243 / 0.55);
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 768px) {
     .pricing-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 639px) {
-    .pricing .display-sm { max-width: 14ch; }
-    .plan { padding: 1.4rem 1.25rem 1.3rem; }
-    .plan-price { font-size: 2.5rem; }
+    .enterprise { grid-template-columns: minmax(0, 1fr) auto; }
   }
 </style>

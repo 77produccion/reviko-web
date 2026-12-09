@@ -25,28 +25,6 @@ export interface WayCard {
   metric: string;
 }
 
-export interface PricingPlan {
-  /** id estable que coincide con el lookup key de Stripe (reviko_<id>_monthly) */
-  id: "start" | "pro" | "ultimate";
-  name: string;
-  kicker: string;
-  price: number;
-  blurb: string;
-  features: string[];
-  cta: string;
-  featured?: boolean;
-  badge?: string;
-}
-
-export interface PricingEnterprise {
-  kicker: string;
-  title: string;
-  text: string;
-  features: string[];
-  cta: string;
-  message: string;
-}
-
 const es = {
   meta: {
     title: "reviko — Haz que vuelvan | Fidelización para negocios en Colombia",
@@ -58,9 +36,9 @@ const es = {
   navLabel: "Navegación principal",
   nav: [
     { label: "Cómo funciona", href: "#how-it-works" },
+    { label: "Precios", href: "#pricing" },
     { label: "Calculadora", href: "#calculadora" },
     { label: "Para negocios", href: "#businesses" },
-    { label: "Planes", href: "#pricing" },
     { label: "Preguntas", href: "#faq" },
   ],
   login: "Iniciar sesión",
@@ -79,7 +57,7 @@ const es = {
     whatsappMsg: "Hola, quiero conocer reviko para mi negocio.",
     videoLabel: "Video: un cliente escanea el código, guarda su tarjeta en Wallet, acumula sellos y gana su premio",
     micro: "Clientes de hoy. Más visitas mañana.",
-    trust: ["14 días gratis", "Tus clientes no descargan nada", "Desde USD 0,40 al día", "App en App Store y Google Play"],
+    trust: ["14 días gratis", "Tus clientes no descargan nada", "App en App Store y Google Play"],
     imgAlt:
       "Barista entregando un café con arte latte a una clienta en una cafetería cálida",
     chipA: "1 visita para tu premio",
@@ -144,82 +122,6 @@ const es = {
     ],
     cardLabel:
       "Panel de clientes que regresan: 78 por ciento, más 24 por ciento, gráfico de barras",
-  },
-  pricing: {
-    eyebrow: "Planes",
-    title: ["Un plan por cada", "etapa de tu negocio."],
-    sub: "Todos los planes incluyen 14 días gratis. Cancelas cuando quieras, sin permanencia.",
-    currencyNote: "Precios en dólares (USD). Pago mensual con tarjeta.",
-    per: "/mes",
-    perDay: (usd: string) => `Menos de USD ${usd} al día`,
-    trialBadge: "14 días gratis",
-    plans: [
-      {
-        id: "start",
-        name: "Starter",
-        kicker: "Para empezar",
-        price: 12,
-        blurb:
-          "Tu primer programa de fidelización, funcionando hoy. Ideal para un negocio que está empezando a medir quién vuelve.",
-        features: [
-          "Hasta 100 clientes",
-          "1 programa de fidelización",
-          "Pases de Apple Wallet y Google Wallet",
-          "Registro de visitas con QR ilimitado",
-          "50 emails automáticos al mes",
-          "Métricas esenciales",
-        ],
-        cta: "Probar Starter",
-      },
-      {
-        id: "pro",
-        name: "Pro",
-        kicker: "Para fidelizar",
-        price: 20,
-        blurb:
-          "Para negocios con clientela fija que quieren traer de vuelta a quien se perdió.",
-        features: [
-          "Hasta 200 clientes",
-          "Hasta 5 programas de fidelización",
-          "Notificaciones en la tarjeta del cliente",
-          "Segmentación y campañas de regreso",
-          "100 emails automáticos al mes",
-          "Métricas avanzadas",
-          "WhatsApp disponible como complemento",
-        ],
-        cta: "Probar Pro",
-        featured: true,
-        badge: "Más elegido",
-      },
-      {
-        id: "ultimate",
-        name: "Ultimate",
-        kicker: "Para escalar",
-        price: 35,
-        blurb:
-          "Para negocios con hasta 3 sedes o que quieren automatizar el regreso de sus clientes por WhatsApp.",
-        features: [
-          "Hasta 600 clientes",
-          "Programas de fidelización ilimitados",
-          "Automatizaciones por WhatsApp (500 mensajes al mes): cumpleaños, inactivos, VIP",
-          "Solicitud automática de reseñas en Google",
-          "Hasta 3 sedes",
-          "300 emails automáticos al mes",
-          "Acceso por API",
-          "Todas las métricas y campañas",
-          "Soporte prioritario",
-        ],
-        cta: "Probar Ultimate",
-      },
-    ] as PricingPlan[],
-    enterprise: {
-      kicker: "Enterprise",
-      title: "¿Tienes 4 o más sedes?",
-      text: "Armamos un plan a la medida de tu cadena: precio por sede, integración con tu ERP o POS y acompañamiento dedicado.",
-      features: ["Clientes ilimitados", "Integración con ERP / POS", "Tarjetas con diseño a medida", "Soporte dedicado"],
-      cta: "Hablar con ventas",
-      message: "Hola, quiero información sobre Reviko Enterprise para mi negocio con varias sedes.",
-    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",
@@ -388,9 +290,9 @@ const en: UIDict = {
   navLabel: "Main navigation",
   nav: [
     { label: "How it works", href: "#how-it-works" },
+    { label: "Pricing", href: "#pricing" },
     { label: "Calculator", href: "#calculadora" },
     { label: "For businesses", href: "#businesses" },
-    { label: "Plans", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
   ],
   login: "Log in",
@@ -409,7 +311,7 @@ const en: UIDict = {
     whatsappMsg: "Hi, I'd like to learn about reviko for my business.",
     videoLabel: "Video: a customer scans the code, saves the card to Wallet, collects stamps and earns the reward",
     micro: "Today's customers. More visits tomorrow.",
-    trust: ["14 days free", "No app for your customers", "From USD 0.40 a day", "App on the App Store and Google Play"],
+    trust: ["14 days free", "No app for your customers", "App on the App Store and Google Play"],
     imgAlt:
       "Barista handing a latte with latte art to a customer in a warm café",
     chipA: "1 visit to your reward",
@@ -469,82 +371,6 @@ const en: UIDict = {
     cardFoot: ["total", "returning", "average"] as [string, string, string],
     cardLabel:
       "Returning customers panel: 78 percent, plus 24 percent, bar chart",
-  },
-  pricing: {
-    eyebrow: "Plans",
-    title: ["A plan for every", "stage of your business."],
-    sub: "Every plan includes a 14-day free trial. Cancel anytime, no commitment.",
-    currencyNote: "Prices in US dollars (USD). Billed monthly by card.",
-    per: "/mo",
-    perDay: (usd: string) => `Less than USD ${usd} a day`,
-    trialBadge: "14 days free",
-    plans: [
-      {
-        id: "start",
-        name: "Starter",
-        kicker: "To get started",
-        price: 12,
-        blurb:
-          "Your first loyalty program, live today. Ideal for a business starting to track who comes back.",
-        features: [
-          "Up to 100 customers",
-          "1 loyalty program",
-          "Apple Wallet and Google Wallet passes",
-          "Unlimited QR visit check-ins",
-          "50 automated emails per month",
-          "Essential metrics",
-        ],
-        cta: "Try Starter",
-      },
-      {
-        id: "pro",
-        name: "Pro",
-        kicker: "To build loyalty",
-        price: 20,
-        blurb:
-          "For businesses with regulars who want to win back the ones who drifted away.",
-        features: [
-          "Up to 200 customers",
-          "Up to 5 loyalty programs",
-          "Notifications on the customer's card",
-          "Segmentation and win-back campaigns",
-          "100 automated emails per month",
-          "Advanced metrics",
-          "WhatsApp available as an add-on",
-        ],
-        cta: "Try Pro",
-        featured: true,
-        badge: "Most popular",
-      },
-      {
-        id: "ultimate",
-        name: "Ultimate",
-        kicker: "To scale",
-        price: 35,
-        blurb:
-          "For businesses with up to 3 locations or anyone who wants WhatsApp to bring customers back automatically.",
-        features: [
-          "Up to 600 customers",
-          "Unlimited loyalty programs",
-          "WhatsApp automations (500 messages a month): birthdays, inactive, VIP",
-          "Automatic Google review requests",
-          "Up to 3 locations",
-          "300 automated emails per month",
-          "API access",
-          "All metrics and campaigns",
-          "Priority support",
-        ],
-        cta: "Try Ultimate",
-      },
-    ] as PricingPlan[],
-    enterprise: {
-      kicker: "Enterprise",
-      title: "Running 4 or more locations?",
-      text: "We build a plan around your chain: per-location pricing, integration with your ERP or POS and dedicated support.",
-      features: ["Unlimited customers", "ERP / POS integration", "Custom-designed cards", "Dedicated support"],
-      cta: "Talk to sales",
-      message: "Hi, I'd like information about Reviko Enterprise for my multi-location business.",
-    } as PricingEnterprise,
   },
   notFound: {
     eyebrow: "Error 404",

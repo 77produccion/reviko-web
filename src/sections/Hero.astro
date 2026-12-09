@@ -4,6 +4,7 @@ import ArrowButton from "../components/ArrowButton.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import type { Locale } from "../i18n/config";
 import { APP_SIGNUP_URL } from "../i18n/config";
+import { pricing } from "../i18n/pricing";
 import { ui } from "../i18n/ui";
 
 export interface Props {
@@ -40,6 +41,7 @@ const t = ui[locale].hero;
       </div>
       <ul class="trust-row" data-hero="micro">
         {t.trust.map((item) => <li>{item}</li>)}
+        <li><a href="#pricing">{pricing[locale].fromPrice}</a></li>
       </ul>
     </div>
 
