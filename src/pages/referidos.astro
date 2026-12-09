@@ -1,0 +1,716 @@
+---
+/* Programa de referidos de reviko: /referidos (solo español).
+   Dos reglas: socios ganan 20% durante 12 meses; clientes ganan 1 mes gratis por referido que paga. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import ArrowButton from "../components/ArrowButton.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import { whatsappLink } from "../i18n/config";
+
+const locale = "es" as const;
+const basePath = "/referidos";
+const nav = [
+  { label: "Cómo funciona", href: "#como-funciona" },
+  { label: "Calculadora", href: "#calculadora" },
+  { label: "Reglas", href: "#reglas" },
+  { label: "Preguntas", href: "#preguntas" },
+];
+const joinHref = whatsappLink("Hola, quiero ser socio del programa de referidos de reviko.");
+const plans = [
+  { key: "starter", name: "Starter", price: 12 },
+  { key: "pro", name: "Pro", price: 20 },
+  { key: "ultimate", name: "Ultimate", price: 35 },
+];
+const steps = [
+  { t: "Te unes como socio", d: "Nos escribes por WhatsApp y quedas registrado como socio de reviko. Sin costo y sin contratos raros." },
+  { t: "Recomiendas reviko", d: "Le cuentas a barberías, cafés, spas o restaurantes que conozcas. Te damos el mensaje listo para enviar." },
+  { t: "El negocio paga su plan", d: "El negocio prueba reviko 14 días gratis. Cuando paga su primera mensualidad, empieza tu comisión." },
+  { t: "Ganas cada mes", d: "Recibes el 20% de lo que pague ese negocio, mes a mes, durante 12 meses." },
+];
+const rules = [
+  { t: "Ganas cuando el negocio paga", d: "Un registro o la prueba gratis no cuentan. La comisión empieza con el primer pago." },
+  { t: "12 meses por cada negocio", d: "Cada negocio que traes te paga el 20% durante sus primeros 12 meses pagados." },
+  { t: "Sin tope de negocios", d: "Puedes traer 2 o 200. Cada negocio suma su propia comisión." },
+  { t: "Si deja de pagar, se detiene", d: "Si un negocio cancela, la comisión de ese negocio se detiene. Si hay devolución, se descuenta." },
+  { t: "Tus propios negocios no cuentan", d: "El programa premia a quien trae negocios nuevos, no a quien se refiere a sí mismo." },
+  { t: "Cadenas grandes, aparte", d: "Los negocios de 4 o más sedes (Enterprise) se negocian caso a caso, también con comisión." },
+];
+const faqs = [
+  { q: "¿Cuánto cuesta ser socio?", a: "Nada. Te registras por WhatsApp y empiezas a recomendar." },
+  { q: "¿Cuándo empiezo a ganar?", a: "Cuando el negocio que recomendaste paga su primera mensualidad, después de los 14 días de prueba gratis." },
+  { q: "¿Cómo sabemos que el negocio llegó por mí?", a: "Cuando el negocio se registra, nos dice que viene de tu parte (el mensaje que te damos ya lo incluye). Así queda asociado a ti." },
+  { q: "¿Cómo me pagan?", a: "Cada mes te compartimos cuántos negocios activos tienes y cuánto ganaste, y te pagamos tu comisión." },
+  { q: "¿Tengo que saber de tecnología o vender?", a: "No. Tú haces la recomendación; nuestro equipo hace la demo, la configuración y el acompañamiento del negocio." },
+  { q: "Ya uso reviko en mi negocio, ¿puedo participar?", a: "Sí. Si ya eres cliente, por cada negocio que traigas y pague, te regalamos 1 mes de tu plan. Sin tope." },
+];
+const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadores", "Proveedores de barberías y spas", "Distribuidores", "Asesores de negocios"];
+---
+
+<BaseLayout
+  locale={locale}
+  basePath={basePath}
+  title="Programa de socios reviko · Gana recomendando"
+  description="Recomienda reviko a negocios y gana el 20% de lo que paguen durante 12 meses. Si ya eres cliente, gana 1 mes gratis por cada negocio que traigas."
+  view="referidos"
+  alternates={false}
+>
+  <meta name="robots" content="noindex, follow" slot="head" />
+  <Header locale={locale} basePath={basePath} showLang={false} nav={nav} />
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="rhero on-dark" aria-labelledby="rhero-title">
+      <div class="rhero-glow" aria-hidden="true"></div>
+      <div class="container rhero-grid">
+        <div class="rhero-copy">
+          <Eyebrow dark>Programa de socios</Eyebrow>
+          <h1 id="rhero-title" class="display" data-lines>
+            <span class="line"><span>Recomienda reviko.</span></span>
+            <span class="line"><span class="accent">Gana cada mes.</span></span>
+          </h1>
+          <p class="rhero-sub" data-reveal>
+            Por cada negocio que traigas y pague su plan, te quedas con el <b>20% de lo que pague durante 12 meses</b>. Sin tope de negocios.
+          </p>
+          <ul class="rhero-stats" data-stagger>
+            <li><b>20%</b><span>de comisión</span></li>
+            <li><b>12</b><span>meses por negocio</span></li>
+            <li><b>∞</b><span>negocios sin tope</span></li>
+          </ul>
+          <div class="rhero-ctas" data-reveal>
+            <ArrowButton href={joinHref} variant="lime" label="Quiero ser socio" />
+            <a class="rhero-link" href="#calculadora">Calcula cuánto ganas ↓</a>
+          </div>
+        </div>
+
+        <div class="rhero-visual" data-reveal="scale" aria-hidden="true">
+          <div class="earn-card" data-earn-card>
+            <div class="earn-head">
+              <span class="earn-brand">reviko <em>socios</em></span>
+              <span class="earn-live"><i></i>en vivo</span>
+            </div>
+            <p class="earn-label">Tu comisión este mes</p>
+            <p class="earn-value">$<span data-earn-count>0</span><small>USD</small></p>
+            <div class="earn-bars">
+              {[18, 26, 34, 40, 52, 60, 68, 80, 88, 100].map((h, i) => (
+                <span style={`--h:${h}%; --d:${i * 70}ms`}></span>
+              ))}
+            </div>
+            <ul class="earn-feed">
+              <li class="ef1"><span class="ef-ico">B</span><span class="ef-txt"><b>Barbería Central</b><small>pagó plan Pro</small></span><span class="ef-amt">+$4</span></li>
+              <li class="ef2"><span class="ef-ico">C</span><span class="ef-txt"><b>Café La Plaza</b><small>pagó plan Ultimate</small></span><span class="ef-amt">+$7</span></li>
+              <li class="ef3"><span class="ef-ico">N</span><span class="ef-txt"><b>Nail Studio Bella</b><small>pagó plan Pro</small></span><span class="ef-amt">+$4</span></li>
+            </ul>
+          </div>
+          <div class="float-chip chip-a">+1 negocio activo</div>
+          <div class="float-chip chip-b">20% · 12 meses</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOS FORMAS -->
+    <section class="ways" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="sec-head">
+          <Eyebrow>Dos formas de ganar</Eyebrow>
+          <h2 id="ways-title" class="display-sm" data-lines>
+            <span class="line"><span>Simple para todos.</span></span>
+            <span class="line"><span class="accent-dk">Una regla cada uno.</span></span>
+          </h2>
+        </div>
+        <div class="ways-grid" data-stagger>
+          <article class="way way-main">
+            <span class="way-tag">Socios</span>
+            <h3>Ganas el <span>20%</span> durante 12 meses</h3>
+            <p>Para agencias, contadores, proveedores, asesores o cualquier persona con contactos en negocios locales.</p>
+            <p class="way-ex">Ejemplo: traes una barbería en plan Pro (USD 20). Recibes <b>USD 4 al mes</b> durante 12 meses: <b>USD 48</b> por ese solo negocio.</p>
+          </article>
+          <article class="way">
+            <span class="way-tag way-tag-alt">Clientes de reviko</span>
+            <h3>Ganas <span>1 mes gratis</span> por cada negocio</h3>
+            <p>Si tu negocio ya usa reviko, por cada negocio que traigas y pague, te regalamos un mes de tu plan. Sin tope.</p>
+            <p class="way-ex">Ejemplo: traes 3 negocios que pagan. Te regalamos <b>3 meses</b> de reviko.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="how-r" id="como-funciona" aria-labelledby="how-r-title">
+      <div class="container">
+        <div class="sec-head">
+          <Eyebrow>Cómo funciona</Eyebrow>
+          <h2 id="how-r-title" class="display-sm" data-lines>
+            <span class="line"><span>Cuatro pasos.</span></span>
+            <span class="line"><span class="accent-dk">Tú solo recomiendas.</span></span>
+          </h2>
+        </div>
+        <ol class="steps" data-stagger>
+          {steps.map((s, i) => (
+            <li>
+              <span class="step-n">{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="rcalc" id="calculadora" aria-labelledby="rcalc-title">
+      <div class="container rcalc-grid">
+        <div class="rcalc-copy">
+          <Eyebrow>Calculadora</Eyebrow>
+          <h2 id="rcalc-title" class="display-sm" data-lines>
+            <span class="line"><span>¿Cuánto puedes</span></span>
+            <span class="line"><span class="accent-dk">ganar?</span></span>
+          </h2>
+          <p class="rcalc-sub" data-reveal>Mueve la barra y elige el plan que más venden tus negocios. El cálculo es sobre los precios públicos de reviko.</p>
+          <p class="rcalc-note" data-reveal>Valores de referencia. La comisión se calcula sobre lo que cada negocio paga realmente.</p>
+        </div>
+
+        <div class="rcalc-card on-dark" data-rcalc data-reveal="scale">
+          <div class="seg" role="tablist" aria-label="Tipo de participante">
+            <button type="button" role="tab" aria-selected="true" data-mode="socio">Soy socio</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="cliente">Ya uso reviko</button>
+          </div>
+
+          <label class="rfield">
+            <span class="rfield-top">
+              <span>Negocios que traes</span>
+              <output data-r-out="n">5</output>
+            </span>
+            <input type="range" min="1" max="50" step="1" value="5" data-r-in="n" />
+          </label>
+
+          <div class="rfield">
+            <span class="rfield-top"><span>Plan que pagan</span></span>
+            <div class="plan-pills" role="radiogroup" aria-label="Plan">
+              {plans.map((p) => (
+                <button type="button" role="radio" aria-checked={p.key === "pro" ? "true" : "false"} data-price={p.price}>
+                  {p.name}<small>USD {p.price}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="dots" data-r-dots aria-hidden="true">
+            {Array.from({ length: 50 }).map(() => <span></span>)}
+          </div>
+
+          <div class="rresult" aria-live="polite">
+            <div data-show="socio">
+              <p class="rresult-label">Ganas cada mes</p>
+              <p class="rresult-value">$<span data-r-out="month">20</span><small>USD/mes</small></p>
+              <div class="rresult-row">
+                <div><span>En 12 meses</span><b>$<span data-r-out="year">240</span> USD</b></div>
+                <div><span>Por cada negocio</span><b>$<span data-r-out="per">48</span> USD</b></div>
+              </div>
+            </div>
+            <div data-show="cliente" hidden>
+              <p class="rresult-label">Meses gratis de reviko</p>
+              <p class="rresult-value"><span data-r-out="months">5</span><small>meses</small></p>
+              <div class="rresult-row">
+                <div><span>Ahorras</span><b>$<span data-r-out="saved">100</span> USD</b></div>
+                <div><span>Por cada negocio</span><b>1 mes</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rcalc-cta">
+            <ArrowButton href={joinHref} variant="lime" label="Quiero ser socio" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENSAJE PARA COMPARTIR -->
+    <section class="share" aria-labelledby="share-title">
+      <div class="container share-grid">
+        <div>
+          <Eyebrow>Listo para enviar</Eyebrow>
+          <h2 id="share-title" class="display-sm" data-lines>
+            <span class="line"><span>Tu mensaje,</span></span>
+            <span class="line"><span class="accent-dk">en un clic.</span></span>
+          </h2>
+          <p class="share-sub" data-reveal>Escribe tu nombre y envíale este mensaje a los negocios que conozcas. Así sabemos que vienen de tu parte.</p>
+          <label class="name-field" data-reveal>
+            <span>Tu nombre</span>
+            <input type="text" placeholder="Ej.: Juan" maxlength="40" data-share-name autocomplete="given-name" />
+          </label>
+        </div>
+        <div class="bubble-wrap" data-reveal="scale">
+          <div class="bubble">
+            <p data-share-text></p>
+            <span class="bubble-time">ahora ✓✓</span>
+          </div>
+          <div class="share-actions">
+            <a class="btn btn-lime share-wa" href="#" target="_blank" rel="noopener" data-share-wa>
+              <span>Enviar por WhatsApp</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </a>
+            <button type="button" class="btn btn-ghost" data-share-copy><span>Copiar mensaje</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLAS -->
+    <section class="rules" id="reglas" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="sec-head">
+          <Eyebrow>Reglas claras</Eyebrow>
+          <h2 id="rules-title" class="display-sm" data-lines>
+            <span class="line"><span>Sin letra pequeña.</span></span>
+          </h2>
+        </div>
+        <ul class="rules-grid" data-stagger>
+          {rules.map((r) => (
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <div><strong>{r.t}</strong><span>{r.d}</span></div>
+            </li>
+          ))}
+        </ul>
+        <div class="fits" data-reveal>
+          <p>Ideal para</p>
+          <ul>{fits.map((f) => <li>{f}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="rfaq" id="preguntas" aria-labelledby="rfaq-title">
+      <div class="container rfaq-grid">
+        <div>
+          <Eyebrow>Preguntas frecuentes</Eyebrow>
+          <h2 id="rfaq-title" class="display-sm" data-lines>
+            <span class="line"><span>Lo que vas</span></span>
+            <span class="line"><span class="accent-dk">a preguntar.</span></span>
+          </h2>
+        </div>
+        <div class="rfaq-list" data-stagger>
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}<span aria-hidden="true">+</span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="rfinal on-dark" aria-labelledby="rfinal-title">
+      <div class="container rfinal-inner">
+        <h2 id="rfinal-title" class="display" data-lines>
+          <span class="line"><span>Tú recomiendas.</span></span>
+          <span class="line"><span class="accent">Ellos vuelven.</span></span>
+        </h2>
+        <p data-reveal>Únete al programa de socios de reviko y gana cada mes por los negocios que traigas.</p>
+        <div class="rfinal-ctas" data-reveal>
+          <ArrowButton href={joinHref} variant="lime" label="Quiero ser socio" />
+          <ArrowButton href="/" variant="ghost" dark label="Conoce reviko" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+  <WhatsAppFloat locale={locale} />
+</BaseLayout>
+
+<script>
+  const SITE = "https://reviko.io";
+  function shareMessage(name: string) {
+    const who = name.trim() ? `de parte de ${name.trim()}` : "de parte mía";
+    return `Hola, te recomiendo reviko: tarjetas de fidelización en Apple Wallet y Google Wallet para que tus clientes vuelvan. Sin apps ni tarjetas de papel, y tienes 14 días gratis para probarlo. Míralo aquí: ${SITE}\n\nCuando te registres, diles que vienes ${who}.`;
+  }
+
+  function initReferidos() {
+    /* Tarjeta de comisión del hero: contador */
+    const counter = document.querySelector<HTMLElement>("[data-earn-count]");
+    if (counter && !counter.dataset.ready) {
+      counter.dataset.ready = "1";
+      const target = 68;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const start = performance.now() + 500;
+      const tick = (now: number) => {
+        const p = reduce ? 1 : Math.max(0, Math.min((now - start) / 1600, 1));
+        counter.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    /* Calculadora */
+    document.querySelectorAll<HTMLElement>("[data-rcalc]").forEach((card) => {
+      if (card.dataset.ready) return;
+      card.dataset.ready = "1";
+      const fmt = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+      const range = card.querySelector<HTMLInputElement>('[data-r-in="n"]')!;
+      const out = (k: string) => card.querySelector<HTMLElement>(`[data-r-out="${k}"]`);
+      const dots = Array.from(card.querySelectorAll<HTMLElement>("[data-r-dots] span"));
+      const pills = Array.from(card.querySelectorAll<HTMLButtonElement>(".plan-pills button"));
+      const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>("[data-mode]"));
+      let price = 20;
+      let mode = "socio";
+      const update = () => {
+        const n = +range.value;
+        const pct = ((n - +range.min) / (+range.max - +range.min)) * 100;
+        range.style.setProperty("--fill", `${pct}%`);
+        out("n")!.textContent = String(n);
+        const month = n * price * 0.2;
+        out("month")!.textContent = fmt.format(month);
+        out("year")!.textContent = fmt.format(month * 12);
+        out("per")!.textContent = fmt.format(price * 0.2 * 12);
+        out("months")!.textContent = String(n);
+        out("saved")!.textContent = fmt.format(n * price);
+        dots.forEach((d, i) => d.classList.toggle("on", i < n));
+        card.querySelectorAll<HTMLElement>("[data-show]").forEach((el) => {
+          el.hidden = el.dataset.show !== mode;
+        });
+      };
+      range.addEventListener("input", update);
+      pills.forEach((b) =>
+        b.addEventListener("click", () => {
+          price = Number(b.dataset.price);
+          pills.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+          update();
+        }),
+      );
+      tabs.forEach((b) =>
+        b.addEventListener("click", () => {
+          mode = b.dataset.mode || "socio";
+          tabs.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+          update();
+        }),
+      );
+      update();
+    });
+
+    /* Mensaje para compartir */
+    const nameInput = document.querySelector<HTMLInputElement>("[data-share-name]");
+    const text = document.querySelector<HTMLElement>("[data-share-text]");
+    const wa = document.querySelector<HTMLAnchorElement>("[data-share-wa]");
+    const copy = document.querySelector<HTMLButtonElement>("[data-share-copy]");
+    if (nameInput && text && wa && copy && !nameInput.dataset.ready) {
+      nameInput.dataset.ready = "1";
+      const render = () => {
+        const msg = shareMessage(nameInput.value);
+        text.textContent = msg;
+        wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      };
+      nameInput.addEventListener("input", render);
+      copy.addEventListener("click", async () => {
+        const label = copy.querySelector("span")!;
+        try {
+          await navigator.clipboard.writeText(shareMessage(nameInput.value));
+          label.textContent = "¡Copiado!";
+        } catch {
+          label.textContent = "Selecciona y copia el texto";
+        }
+        setTimeout(() => (label.textContent = "Copiar mensaje"), 2200);
+      });
+      render();
+    }
+  }
+  document.addEventListener("astro:page-load", initReferidos);
+  initReferidos();
+</script>
+
+<style>
+  /* El hero es oscuro: el header va siempre con fondo claro para que se lea */
+  :global(.site-header) {
+    background: rgb(252 249 243 / 0.94);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    box-shadow: 0 1px 0 rgb(11 42 29 / 0.08);
+  }
+  .accent { color: var(--reviko-lime); }
+  .accent-dk { color: var(--reviko-green); }
+  .sec-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .sec-head .display-sm { color: var(--reviko-ink); }
+
+  /* HERO */
+  .rhero {
+    position: relative;
+    padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(3.5rem, 8vw, 6rem);
+    background: var(--reviko-green);
+    color: var(--reviko-cream);
+    overflow: clip;
+  }
+  .rhero-glow {
+    position: absolute;
+    inset: -20% -10% auto 45%;
+    height: 120%;
+    background: radial-gradient(45% 45% at 50% 45%, rgb(199 249 121 / 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .rhero-grid { position: relative; display: grid; gap: clamp(3rem, 6vw, 4rem); align-items: center; }
+  .rhero-copy .display { margin-top: 1rem; color: var(--reviko-cream); font-size: clamp(2.8rem, 6.4vw, 6.2rem); }
+  .rhero-sub { margin-top: 1.4rem; max-width: 34rem; font-size: 1.12rem; line-height: 1.55; color: rgb(252 249 243 / 0.78); }
+  .rhero-sub b { color: var(--reviko-cream); }
+  .rhero-stats { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .rhero-stats li {
+    display: grid; gap: 0.1rem; min-width: 7.5rem;
+    padding: 0.85rem 1.1rem; border-radius: var(--radius-md);
+    background: rgb(252 249 243 / 0.06); border: 1px solid rgb(252 249 243 / 0.12);
+  }
+  .rhero-stats b { font-size: 1.9rem; letter-spacing: -0.04em; color: var(--reviko-lime); line-height: 1; }
+  .rhero-stats span { font-size: 0.8rem; color: rgb(252 249 243 / 0.7); }
+  .rhero-ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+  .rhero-link { color: rgb(252 249 243 / 0.85); font-weight: 700; font-size: 0.95rem; }
+  .rhero-link:hover { color: var(--reviko-lime); }
+
+  .rhero-visual { position: relative; display: grid; place-items: center; padding: 1.5rem 0; }
+  .earn-card {
+    width: min(360px, 88vw);
+    padding: 1.4rem;
+    border-radius: 28px;
+    background: var(--reviko-card);
+    color: var(--reviko-ink);
+    box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.65);
+    display: grid;
+    gap: 0.5rem;
+    transform: rotate(-2deg);
+  }
+  .earn-head { display: flex; justify-content: space-between; align-items: center; }
+  .earn-brand { font-weight: 800; letter-spacing: -0.04em; font-size: 1.15rem; color: var(--reviko-green); }
+  .earn-brand em { font-style: normal; font-weight: 600; color: var(--reviko-sage); font-size: 0.85rem; letter-spacing: 0; }
+  .earn-live { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--reviko-sage); }
+  .earn-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--reviko-lime-deep); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgb(168 224 75 / 0.25); } }
+  .earn-label { margin-top: 0.6rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--reviko-sage); }
+  .earn-value { font-size: 3.6rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--reviko-green); font-variant-numeric: tabular-nums; }
+  .earn-value small { font-size: 0.9rem; letter-spacing: 0; margin-left: 0.35rem; color: var(--reviko-sage); }
+  .earn-bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin: 0.4rem 0 0.6rem; }
+  .earn-bars span {
+    flex: 1; height: var(--h); border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(to top, var(--reviko-green), var(--reviko-green-3));
+    transform-origin: bottom; animation: grow 0.8s var(--ease-out) both; animation-delay: var(--d);
+  }
+  .earn-bars span:last-child { background: var(--reviko-lime-deep); }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .earn-feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .earn-feed li {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center;
+    padding: 0.55rem 0.6rem; border-radius: 14px; background: var(--reviko-cream-2);
+    animation: slidein 0.6s var(--ease-out) both;
+  }
+  .ef1 { animation-delay: 0.9s; } .ef2 { animation-delay: 1.4s; } .ef3 { animation-delay: 1.9s; }
+  @keyframes slidein { from { opacity: 0; transform: translateY(10px); } }
+  .ef-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--reviko-green); color: var(--reviko-lime); font-weight: 800; font-size: 0.85rem; }
+  .ef-txt { display: grid; line-height: 1.2; }
+  .ef-txt b { font-size: 0.82rem; }
+  .ef-txt small { font-size: 0.7rem; color: var(--reviko-sage); }
+  .ef-amt { font-weight: 800; color: #3f7a10; font-size: 0.9rem; }
+  .float-chip {
+    position: absolute; padding: 0.55rem 0.9rem; border-radius: var(--radius-pill);
+    font-size: 0.78rem; font-weight: 800; box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.6);
+    animation: bob 4s ease-in-out infinite;
+  }
+  .chip-a { top: 4%; right: 4%; background: var(--reviko-lime); color: var(--reviko-green); }
+  .chip-b { bottom: -1%; left: 0; background: var(--reviko-cream); color: var(--reviko-green); animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .earn-bars span, .earn-feed li, .float-chip, .earn-live i { animation: none; }
+  }
+
+  /* DOS FORMAS */
+  .ways { padding: var(--section-space) 0; background: var(--reviko-cream); }
+  .ways-grid { display: grid; gap: 1.2rem; }
+  .way {
+    display: grid; gap: 0.8rem; align-content: start;
+    padding: clamp(1.5rem, 3vw, 2.2rem); border-radius: 28px;
+    background: var(--reviko-card); border: 1px solid rgb(11 42 29 / 0.1);
+    box-shadow: 0 30px 60px -40px rgb(11 42 29 / 0.35);
+  }
+  .way-main { background: var(--reviko-green); color: var(--reviko-cream); border-color: transparent; }
+  .way-tag {
+    width: fit-content; padding: 0.32rem 0.8rem; border-radius: var(--radius-pill);
+    background: var(--reviko-lime); color: var(--reviko-green);
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .way-tag-alt { background: var(--reviko-green); color: var(--reviko-lime); }
+  .way h3 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  .way h3 span { color: var(--reviko-green); }
+  .way-main h3 span { color: var(--reviko-lime); }
+  .way p { color: var(--reviko-sage); line-height: 1.55; }
+  .way-main p { color: rgb(252 249 243 / 0.75); }
+  .way-ex { margin-top: 0.3rem; padding: 0.9rem 1rem; border-radius: 16px; background: var(--reviko-cream-2); font-size: 0.93rem; }
+  .way-main .way-ex { background: rgb(252 249 243 / 0.07); }
+  .way-ex b { color: var(--reviko-green); }
+  .way-main .way-ex b { color: var(--reviko-lime); }
+
+  /* PASOS */
+  .how-r { padding: var(--section-space) 0; background: var(--reviko-cream-2); border-top: 1px solid rgb(11 42 29 / 0.08); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: s; }
+  .steps li {
+    position: relative; display: grid; gap: 0.5rem; align-content: start;
+    padding: 1.5rem; border-radius: var(--radius-lg); background: var(--reviko-card);
+    border: 1px solid rgb(11 42 29 / 0.08);
+  }
+  .step-n {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--reviko-lime); color: var(--reviko-green); font-weight: 800; font-size: 1.1rem;
+  }
+  .steps h3 { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.15; margin-top: 0.4rem; color: var(--reviko-green); }
+  .steps p { color: var(--reviko-sage); font-size: 0.95rem; line-height: 1.5; }
+
+  /* CALCULADORA */
+  .rcalc { padding: var(--section-space) 0; background: var(--reviko-cream); }
+  .rcalc-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .rcalc-copy .display-sm { color: var(--reviko-ink); margin-top: 1rem; }
+  .rcalc-sub { margin-top: 1.2rem; max-width: 30rem; color: var(--reviko-sage); font-size: 1.08rem; }
+  .rcalc-note { margin-top: 1.3rem; max-width: 28rem; font-size: 0.78rem; color: var(--reviko-sage); padding-left: 0.9rem; border-left: 2px solid var(--reviko-lime-deep); }
+  .rcalc-card {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; gap: 1.4rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 28px;
+    background: var(--reviko-green); color: var(--reviko-cream);
+    box-shadow: 0 40px 80px -40px rgb(8 31 21 / 0.6);
+  }
+  .rcalc-card::before {
+    content: ""; position: absolute; inset: -40% -30% auto auto; width: 70%; aspect-ratio: 1;
+    background: radial-gradient(circle, rgb(199 249 121 / 0.2), transparent 65%); z-index: -1;
+  }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--radius-pill); background: rgb(252 249 243 / 0.08); }
+  .seg button {
+    padding: 0.7rem 0.8rem; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+    background: transparent; color: rgb(252 249 243 / 0.75); font: inherit; font-weight: 700; font-size: 0.92rem;
+    transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+  .seg button[aria-selected="true"] { background: var(--reviko-lime); color: var(--reviko-green); }
+  .rfield { display: grid; gap: 0.7rem; }
+  .rfield-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: rgb(252 249 243 / 0.78); }
+  .rfield-top output { font-weight: 800; font-size: 1.4rem; color: var(--reviko-cream); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    --fill: 8%;
+    appearance: none; width: 100%; height: 8px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(to right, var(--reviko-lime) 0 var(--fill), rgb(252 249 243 / 0.16) var(--fill) 100%);
+    outline-offset: 6px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--reviko-cream); border: 6px solid var(--reviko-lime); box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+  }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--reviko-cream); border: 6px solid var(--reviko-lime); }
+  .plan-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .plan-pills button {
+    display: grid; gap: 0.1rem; padding: 0.7rem 0.5rem; border-radius: 16px; cursor: pointer;
+    border: 1px solid rgb(252 249 243 / 0.18); background: transparent; color: var(--reviko-cream);
+    font: inherit; font-weight: 800; font-size: 0.95rem;
+    transition: background 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+  .plan-pills button small { font-weight: 600; font-size: 0.72rem; color: rgb(252 249 243 / 0.6); }
+  .plan-pills button[aria-checked="true"] { background: rgb(199 249 121 / 0.14); border-color: var(--reviko-lime); }
+  .plan-pills button[aria-checked="true"] small { color: var(--reviko-lime); }
+  .dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 5px; }
+  .dots span { aspect-ratio: 1; border-radius: 4px; background: rgb(252 249 243 / 0.1); transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
+  .dots span.on { background: var(--reviko-lime); transform: scale(1.06); }
+  .rresult { padding: 1.3rem; border-radius: 20px; background: rgb(252 249 243 / 0.06); border: 1px solid rgb(252 249 243 / 0.12); }
+  .rresult-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--reviko-lime-soft); }
+  .rresult-value {
+    margin-top: 0.4rem; font-size: clamp(2.8rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+    color: var(--reviko-lime); font-variant-numeric: tabular-nums;
+  }
+  .rresult-value small { font-size: 0.95rem; letter-spacing: 0; margin-left: 0.45rem; color: rgb(252 249 243 / 0.7); }
+  .rresult-row { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed rgb(252 249 243 / 0.2); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .rresult-row div { display: grid; gap: 0.2rem; }
+  .rresult-row > div > span { font-size: 0.78rem; color: rgb(252 249 243 / 0.68); }
+  .rresult-row b { font-size: 1.35rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .rcalc-cta :global(.btn) { width: 100%; justify-content: center; }
+
+  /* COMPARTIR */
+  .share { padding: var(--section-space) 0; background: var(--reviko-cream-2); border-top: 1px solid rgb(11 42 29 / 0.08); }
+  .share-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .share .display-sm { color: var(--reviko-ink); margin-top: 1rem; }
+  .share-sub { margin-top: 1.2rem; max-width: 30rem; color: var(--reviko-sage); font-size: 1.06rem; }
+  .name-field { margin-top: 1.6rem; display: grid; gap: 0.45rem; max-width: 22rem; }
+  .name-field span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--reviko-sage); }
+  .name-field input {
+    padding: 0.9rem 1.1rem; border-radius: 16px; border: 1.5px solid rgb(11 42 29 / 0.18);
+    background: var(--reviko-card); font: inherit; font-size: 1.05rem; color: var(--reviko-ink);
+  }
+  .name-field input:focus { outline: none; border-color: var(--reviko-green); box-shadow: 0 0 0 4px rgb(199 249 121 / 0.5); }
+  .bubble-wrap {
+    display: grid; gap: 1rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 28px;
+    background:
+      radial-gradient(circle at 20% 20%, rgb(11 42 29 / 0.05) 1.5px, transparent 1.5px) 0 0 / 18px 18px,
+      #e9e3d6;
+  }
+  .bubble {
+    position: relative; justify-self: end; max-width: 30rem;
+    padding: 0.9rem 1rem 1.6rem; border-radius: 18px 4px 18px 18px;
+    background: #dcf8c6; color: #111b21; box-shadow: 0 2px 2px rgb(0 0 0 / 0.08);
+  }
+  .bubble p { white-space: pre-line; font-size: 0.95rem; line-height: 1.45; }
+  .bubble-time { position: absolute; right: 0.8rem; bottom: 0.4rem; font-size: 0.68rem; color: #53bdeb; }
+  .share-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-end; }
+  .share-actions button.btn { font: inherit; font-weight: 700; cursor: pointer; }
+
+  /* REGLAS */
+  .rules { padding: var(--section-space) 0; background: var(--reviko-cream); }
+  .rules-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .rules-grid li {
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    padding: 1.3rem; border-radius: var(--radius-lg); background: var(--reviko-card); border: 1px solid rgb(11 42 29 / 0.08);
+  }
+  .check { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--reviko-lime); color: var(--reviko-green); }
+  .rules-grid div { display: grid; gap: 0.25rem; }
+  .rules-grid strong { color: var(--reviko-green); font-size: 1.02rem; }
+  .rules-grid div span { color: var(--reviko-sage); font-size: 0.93rem; line-height: 1.5; }
+  .fits { margin-top: clamp(2rem, 5vw, 3rem); display: grid; gap: 0.8rem; }
+  .fits p { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--reviko-sage); }
+  .fits ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .fits li { padding: 0.5rem 0.95rem; border-radius: var(--radius-pill); background: var(--reviko-green); color: var(--reviko-cream); font-weight: 700; font-size: 0.88rem; }
+
+  /* FAQ */
+  .rfaq { padding: var(--section-space) 0; background: var(--reviko-cream-2); border-top: 1px solid rgb(11 42 29 / 0.08); }
+  .rfaq-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  .rfaq .display-sm { color: var(--reviko-ink); margin-top: 1rem; }
+  .rfaq-list { display: grid; gap: 0.6rem; }
+  .rfaq-list details { border-radius: var(--radius-lg); background: var(--reviko-card); border: 1px solid rgb(11 42 29 / 0.08); }
+  .rfaq-list summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+    padding: 1.15rem 1.3rem; font-weight: 800; color: var(--reviko-green); font-size: 1.02rem;
+  }
+  .rfaq-list summary::-webkit-details-marker { display: none; }
+  .rfaq-list summary span {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--reviko-cream-2); transition: transform 0.25s var(--ease-out), background 0.25s;
+  }
+  .rfaq-list details[open] summary span { transform: rotate(45deg); background: var(--reviko-lime); }
+  .rfaq-list details p { padding: 0 1.3rem 1.2rem; color: var(--reviko-sage); line-height: 1.55; }
+
+  /* CIERRE */
+  .rfinal { padding: var(--section-space) 0; background: var(--reviko-green); color: var(--reviko-cream); text-align: center; }
+  .rfinal-inner { display: grid; justify-items: center; gap: 1.3rem; }
+  .rfinal .display { color: var(--reviko-cream); font-size: clamp(2.6rem, 6vw, 5.6rem); }
+  .rfinal p { max-width: 32rem; color: rgb(252 249 243 / 0.75); font-size: 1.08rem; }
+  .rfinal-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 0.5rem; }
+
+  @media (min-width: 760px) {
+    .ways-grid { grid-template-columns: 1.1fr 0.9fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 980px) {
+    .rhero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .rcalc-grid { grid-template-columns: 0.85fr 1.15fr; }
+    .share-grid { grid-template-columns: 0.9fr 1.1fr; }
+    .rules-grid { grid-template-columns: repeat(3, 1fr); }
+    .rfaq-grid { grid-template-columns: 0.8fr 1.2fr; }
+  }
+  @media (max-width: 520px) {
+    .dots { grid-template-columns: repeat(10, 1fr); }
+    .share-actions { justify-content: stretch; }
+    .share-actions > * { flex: 1; justify-content: center; }
+  }
+</style>
