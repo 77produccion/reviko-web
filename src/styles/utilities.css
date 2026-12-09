@@ -137,6 +137,9 @@
 [data-lines] .line {
   display: block;
   overflow: hidden;
+  /* Espacio para tildes y letras con cola (g, j, p, q, y) sin cambiar el interlineado */
+  padding: 0.08em 0 0.18em;
+  margin: -0.08em 0 -0.18em;
 }
 
 [data-lines] .line > span {

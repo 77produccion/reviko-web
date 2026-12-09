@@ -1,6 +1,6 @@
 ---
 /* Programa de referidos de reviko: /referidos (solo español).
-   Dos reglas: socios ganan 20% durante 12 meses; clientes ganan 1 mes gratis por referido que paga. */
+   Socios referidos: ganan el 20% de lo que pague cada negocio durante 12 meses. */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Eyebrow from "../components/Eyebrow.astro";
@@ -43,7 +43,6 @@ const faqs = [
   { q: "¿Cómo sabemos que el negocio llegó por mí?", a: "Cuando el negocio se registra, nos dice que viene de tu parte (el mensaje que te damos ya lo incluye). Así queda asociado a ti." },
   { q: "¿Cómo me pagan?", a: "Cada mes te compartimos cuántos negocios activos tienes y cuánto ganaste, y te pagamos tu comisión." },
   { q: "¿Tengo que saber de tecnología o vender?", a: "No. Tú haces la recomendación; nuestro equipo hace la demo, la configuración y el acompañamiento del negocio." },
-  { q: "Ya uso reviko en mi negocio, ¿puedo participar?", a: "Sí. Si ya eres cliente, por cada negocio que traigas y pague, te regalamos 1 mes de tu plan. Sin tope." },
 ];
 const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadores", "Proveedores de barberías y spas", "Distribuidores", "Asesores de negocios"];
 ---
@@ -52,7 +51,7 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
   locale={locale}
   basePath={basePath}
   title="Programa de socios reviko · Gana recomendando"
-  description="Recomienda reviko a negocios y gana el 20% de lo que paguen durante 12 meses. Si ya eres cliente, gana 1 mes gratis por cada negocio que traigas."
+  description="Recomienda reviko a negocios y gana el 20% de lo que paguen durante 12 meses."
   view="referidos"
   alternates={false}
 >
@@ -109,29 +108,27 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
       </div>
     </section>
 
-    <!-- DOS FORMAS -->
+    <!-- UNA REGLA -->
     <section class="ways" aria-labelledby="ways-title">
       <div class="container">
         <div class="sec-head">
-          <Eyebrow>Dos formas de ganar</Eyebrow>
+          <Eyebrow>Cómo ganas</Eyebrow>
           <h2 id="ways-title" class="display-sm" data-lines>
-            <span class="line"><span>Simple para todos.</span></span>
-            <span class="line"><span class="accent-dk">Una regla cada uno.</span></span>
+            <span class="line"><span>Una sola regla.</span></span>
+            <span class="line"><span class="accent-dk">Fácil de explicar.</span></span>
           </h2>
         </div>
         <div class="ways-grid" data-stagger>
           <article class="way way-main">
-            <span class="way-tag">Socios</span>
-            <h3>Ganas el <span>20%</span> durante 12 meses</h3>
+            <span class="way-tag">Socio referido</span>
+            <h3>Ganas el <span>20%</span> de lo que pague cada negocio, durante 12 meses</h3>
             <p>Para agencias, contadores, proveedores, asesores o cualquier persona con contactos en negocios locales.</p>
-            <p class="way-ex">Ejemplo: traes una barbería en plan Pro (USD 20). Recibes <b>USD 4 al mes</b> durante 12 meses: <b>USD 48</b> por ese solo negocio.</p>
           </article>
-          <article class="way">
-            <span class="way-tag way-tag-alt">Clientes de reviko</span>
-            <h3>Ganas <span>1 mes gratis</span> por cada negocio</h3>
-            <p>Si tu negocio ya usa reviko, por cada negocio que traigas y pague, te regalamos un mes de tu plan. Sin tope.</p>
-            <p class="way-ex">Ejemplo: traes 3 negocios que pagan. Te regalamos <b>3 meses</b> de reviko.</p>
-          </article>
+          <ul class="examples">
+            <li><span>Traes 1 barbería en plan Pro</span><b>USD 4<small>/mes</small></b></li>
+            <li><span>Traes 5 negocios en plan Pro</span><b>USD 20<small>/mes</small></b></li>
+            <li><span>Traes 10 negocios en plan Ultimate</span><b>USD 70<small>/mes</small></b></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -172,10 +169,6 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
         </div>
 
         <div class="rcalc-card on-dark" data-rcalc data-reveal="scale">
-          <div class="seg" role="tablist" aria-label="Tipo de participante">
-            <button type="button" role="tab" aria-selected="true" data-mode="socio">Soy socio</button>
-            <button type="button" role="tab" aria-selected="false" data-mode="cliente">Ya uso reviko</button>
-          </div>
 
           <label class="rfield">
             <span class="rfield-top">
@@ -201,20 +194,12 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
           </div>
 
           <div class="rresult" aria-live="polite">
-            <div data-show="socio">
+            <div>
               <p class="rresult-label">Ganas cada mes</p>
               <p class="rresult-value">$<span data-r-out="month">20</span><small>USD/mes</small></p>
               <div class="rresult-row">
                 <div><span>En 12 meses</span><b>$<span data-r-out="year">240</span> USD</b></div>
                 <div><span>Por cada negocio</span><b>$<span data-r-out="per">48</span> USD</b></div>
-              </div>
-            </div>
-            <div data-show="cliente" hidden>
-              <p class="rresult-label">Meses gratis de reviko</p>
-              <p class="rresult-value"><span data-r-out="months">5</span><small>meses</small></p>
-              <div class="rresult-row">
-                <div><span>Ahorras</span><b>$<span data-r-out="saved">100</span> USD</b></div>
-                <div><span>Por cada negocio</span><b>1 mes</b></div>
               </div>
             </div>
           </div>
@@ -356,9 +341,7 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
       const out = (k: string) => card.querySelector<HTMLElement>(`[data-r-out="${k}"]`);
       const dots = Array.from(card.querySelectorAll<HTMLElement>("[data-r-dots] span"));
       const pills = Array.from(card.querySelectorAll<HTMLButtonElement>(".plan-pills button"));
-      const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>("[data-mode]"));
       let price = 20;
-      let mode = "socio";
       const update = () => {
         const n = +range.value;
         const pct = ((n - +range.min) / (+range.max - +range.min)) * 100;
@@ -368,25 +351,13 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
         out("month")!.textContent = fmt.format(month);
         out("year")!.textContent = fmt.format(month * 12);
         out("per")!.textContent = fmt.format(price * 0.2 * 12);
-        out("months")!.textContent = String(n);
-        out("saved")!.textContent = fmt.format(n * price);
         dots.forEach((d, i) => d.classList.toggle("on", i < n));
-        card.querySelectorAll<HTMLElement>("[data-show]").forEach((el) => {
-          el.hidden = el.dataset.show !== mode;
-        });
       };
       range.addEventListener("input", update);
       pills.forEach((b) =>
         b.addEventListener("click", () => {
           price = Number(b.dataset.price);
           pills.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-          update();
-        }),
-      );
-      tabs.forEach((b) =>
-        b.addEventListener("click", () => {
-          mode = b.dataset.mode || "socio";
-          tabs.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
           update();
         }),
       );
@@ -547,6 +518,16 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
   .way-ex b { color: var(--reviko-green); }
   .way-main .way-ex b { color: var(--reviko-lime); }
 
+  .examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; align-content: center; }
+  .examples li {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.4rem; border-radius: var(--radius-lg);
+    background: var(--reviko-card); border: 1px solid rgb(11 42 29 / 0.1);
+  }
+  .examples span { color: var(--reviko-sage); font-size: 0.98rem; }
+  .examples b { font-size: 1.6rem; letter-spacing: -0.04em; color: var(--reviko-green); white-space: nowrap; }
+  .examples small { font-size: 0.8rem; letter-spacing: 0; color: var(--reviko-sage); margin-left: 0.15rem; }
+
   /* PASOS */
   .how-r { padding: var(--section-space) 0; background: var(--reviko-cream-2); border-top: 1px solid rgb(11 42 29 / 0.08); }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: s; }
@@ -579,13 +560,6 @@ const fits = ["Dueños con varios negocios", "Agencias de marketing", "Contadore
     content: ""; position: absolute; inset: -40% -30% auto auto; width: 70%; aspect-ratio: 1;
     background: radial-gradient(circle, rgb(199 249 121 / 0.2), transparent 65%); z-index: -1;
   }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--radius-pill); background: rgb(252 249 243 / 0.08); }
-  .seg button {
-    padding: 0.7rem 0.8rem; border-radius: var(--radius-pill); border: 0; cursor: pointer;
-    background: transparent; color: rgb(252 249 243 / 0.75); font: inherit; font-weight: 700; font-size: 0.92rem;
-    transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
-  }
-  .seg button[aria-selected="true"] { background: var(--reviko-lime); color: var(--reviko-green); }
   .rfield { display: grid; gap: 0.7rem; }
   .rfield-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: rgb(252 249 243 / 0.78); }
   .rfield-top output { font-weight: 800; font-size: 1.4rem; color: var(--reviko-cream); font-variant-numeric: tabular-nums; }
