@@ -2,6 +2,7 @@
    preguntas frecuentes, WhatsApp). Español default, inglés en /en/.
    Basado en la estrategia de marketing de reviko (nov 2026). */
 import type { Locale } from "./config";
+import { pricing } from "./pricing";
 
 export interface FaqItem {
   q: string;
@@ -151,7 +152,7 @@ const es = {
       { label: "App para tu equipo en App Store y Google Play", v: ["no", "partial", "yes"] },
     ],
     legend: { yes: "Sí", no: "No", partial: "A veces" },
-    foot: "Desde USD 12 al mes. Menos de USD 0,40 al día.",
+    foot: pricing.es.fromPrice,
     cta: "Prueba 14 días gratis",
   },
   whatsappFloat: {
@@ -306,7 +307,7 @@ const en: GrowthDict = {
       { label: "Team app on the App Store and Google Play", v: ["no", "partial", "yes"] },
     ],
     legend: { yes: "Yes", no: "No", partial: "Sometimes" },
-    foot: "From USD 12 a month. Less than USD 0.40 a day.",
+    foot: pricing.en.fromPrice,
     cta: "Try 14 days free",
   },
   whatsappFloat: {

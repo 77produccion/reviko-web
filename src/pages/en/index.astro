@@ -21,6 +21,7 @@ const locale = "en" as const;
 
 import { ui } from "../../i18n/ui";
 import { growth } from "../../i18n/growth";
+import { monthlyPlans } from "../../i18n/pricing";
 import { SITE_URL } from "../../i18n/config";
 
 /* Datos estructurados: producto (con precios) + preguntas frecuentes */
@@ -33,7 +34,7 @@ const jsonLd = [
     operatingSystem: "iOS, Android, Web",
     url: SITE_URL,
     description: ui[locale].meta.description,
-    offers: ui[locale].pricing.plans.map((plan) => ({
+    offers: monthlyPlans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
       price: plan.price,
@@ -59,15 +60,15 @@ const jsonLd = [
     <Hero locale={locale} />
     <Problem locale={locale} />
     <HowItWorks locale={locale} />
+    <ProductShowcase locale={locale} />
+    <Pricing locale={locale} />
     <CustomerBase locale={locale} />
     <PushNotify locale={locale} />
     <OwnerApp locale={locale} />
     <Calculator locale={locale} />
-    <ProductShowcase locale={locale} />
     <Industries locale={locale} />
     <Compare locale={locale} />
     <RewardWays locale={locale} />
-    <Pricing locale={locale} />
     <Faq locale={locale} />
     <FinalCta locale={locale} />
   </main>

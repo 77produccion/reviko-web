@@ -185,6 +185,10 @@
   align-items: center;
   gap: 0.45rem;
 }
+.trust-row a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .trust-row li::before {
   content: "";
   width: 18px;

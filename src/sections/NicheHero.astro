@@ -6,6 +6,7 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import RewardProgress from "../components/RewardProgress.astro";
 import { APP_SIGNUP_URL } from "../i18n/config";
 import type { Niche } from "../i18n/niches";
+import { pricing } from "../i18n/pricing";
 
 export interface Props {
   niche: Niche;
@@ -31,7 +32,7 @@ const signup = `${APP_SIGNUP_URL}?nicho=${niche.key}`;
       <ul class="trust-row" data-hero="micro">
         <li>14 días gratis</li>
         <li>Tus clientes no descargan nada</li>
-        <li>Desde USD 0,40 al día</li>
+        <li><a href="#pricing">{pricing.es.fromPrice}</a></li>
       </ul>
     </div>
 

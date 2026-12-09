@@ -1,0 +1,42 @@
+---
+import type { Locale } from "../i18n/config";
+import { monthlyPlans, pricing } from "../i18n/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = pricing[locale];
+const d = t.comparison;
+const rows = [
+  [d.price, ...monthlyPlans.map((plan) => `USD ${plan.price}`), t.enterprise.quote],
+  [d.customers, ...monthlyPlans.map((plan) => t.customers(plan.customers)), d.scope],
+  [d.programs, ...monthlyPlans.map((plan) => plan.programs), d.enterprisePrograms],
+  [d.locations, ...monthlyPlans.map((plan) => t.locations(plan.locations)), d.enterpriseLocations],
+  [d.team, ...monthlyPlans.map((plan) => plan.team), d.scope],
+  [d.store, ...monthlyPlans.map((plan) => plan.onlineStore ? t.onlineStore : d.notIncluded), d.enterpriseStores],
+  ["MCP", ...monthlyPlans.map((plan) => plan.mcp ? d.included : d.notIncluded), d.available],
+  [d.api, ...monthlyPlans.map(() => d.notIncluded), d.enterpriseApi],
+  [d.support, ...monthlyPlans.map((plan) => d[plan.support]), d.enterpriseSupport],
+  [d.onboarding, ...monthlyPlans.map(() => d.trial), d.enterpriseOnboarding],
+];
+---
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">{d.feature}</th>
+      {monthlyPlans.map((plan) => <th scope="col">{plan.name}</th>)}
+      <th scope="col">Enterprise</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map(([label, ...values]) => (
+      <tr>
+        <th scope="row">{label}</th>
+        {values.map((value) => <td>{value}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
